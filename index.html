@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>آوا — دفترچه هوشمند</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- jalaali bundled for offline date support -->
+<script>!function(e){if("object"==typeof exports&&"undefined"!=typeof module)module.exports=e();else if("function"==typeof define&&define.amd)define([],e);else{("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).jalaali=e()}}((function(){return function e(n,r,t){function a(i,u){if(!r[i]){if(!n[i]){var f="function"==typeof require&&require;if(!u&&f)return f(i,!0);if(o)return o(i,!0);var l=new Error("Cannot find module '"+i+"'");throw l.code="MODULE_NOT_FOUND",l}var c=r[i]={exports:{}};n[i][0].call(c.exports,(function(e){return a(n[i][1][e]||e)}),c,c.exports,e,n,r,t)}return r[i].exports}for(var o="function"==typeof require&&require,i=0;i<t.length;i++)a(t[i]);return a}({1:[function(e,n,r){n.exports={toJalaali:function(e,n,r){"[object Date]"===Object.prototype.toString.call(e)&&(r=e.getDate(),n=e.getMonth()+1,e=e.getFullYear());return l(c(e,n,r))},toGregorian:a,isValidJalaaliDate:function(e,n,r){return e>=-61&&e<=3177&&n>=1&&n<=12&&r>=1&&r<=i(e,n)},isLeapJalaaliYear:o,jalaaliMonthLength:i,jalCal:u,j2d:f,d2j:l,g2d:c,d2g:d,jalaaliToDateObject:g,jalaaliWeek:function(e,n,r){var t=g(e,n,r).getDay(),a=6==t?0:-(t+1),o=6+a;return{saturday:l(f(e,n,r+a)),friday:l(f(e,n,r+o))}}};var t=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];function a(e,n,r){return d(f(e,n,r))}function o(e){return 0===function(e){var n,r,a,o,i,u=t.length,f=t[0];if(e<f||e>=t[u-1])throw new Error("Invalid Jalaali year "+e);for(i=1;i<u&&(r=(n=t[i])-f,!(e<n));i+=1)f=n;r-(o=e-f)<6&&(o=o-r+33*y(r+4,33));-1===(a=p(p(o+1,33)-1,4))&&(a=4);return a}(e)}function i(e,n){return n<=6?31:n<=11||o(e)?30:29}function u(e,n){var r,a,o,i,u,f,l=t.length,c=e+621,d=-14,g=t[0];if(e<g||e>=t[l-1])throw new Error("Invalid Jalaali year "+e);for(f=1;f<l&&(a=(r=t[f])-g,!(e<r));f+=1)d=d+8*y(a,33)+y(p(a,33),4),g=r;return d=d+8*y(u=e-g,33)+y(p(u,33)+3,4),4===p(a,33)&&a-u==4&&(d+=1),i=20+d-(y(c,4)-y(3*(y(c,100)+1),4)-150),n?{gy:c,march:i}:(a-u<6&&(u=u-a+33*y(a+4,33)),-1===(o=p(p(u+1,33)-1,4))&&(o=4),{leap:o,gy:c,march:i})}function f(e,n,r){var t=u(e,!0);return c(t.gy,3,t.march)+31*(n-1)-y(n,7)*(n-7)+r-1}function l(e){var n,r=d(e).gy,t=r-621,a=u(t,!1);if((n=e-c(r,3,a.march))>=0){if(n<=185)return{jy:t,jm:1+y(n,31),jd:p(n,31)+1};n-=186}else t-=1,n+=179,1===a.leap&&(n+=1);return{jy:t,jm:7+y(n,30),jd:p(n,30)+1}}function c(e,n,r){var t=y(1461*(e+y(n-8,6)+100100),4)+y(153*p(n+9,12)+2,5)+r-34840408;return t=t-y(3*y(e+100100+y(n-8,6),100),4)+752}function d(e){var n,r,t,a;return n=(n=4*e+139361631)+4*y(3*y(4*e+183187720,146097),4)-3908,r=5*y(p(n,1461),4)+308,t=y(p(r,153),5)+1,a=p(y(r,153),12)+1,{gy:y(n,1461)-100100+y(8-a,6),gm:a,gd:t}}function g(e,n,r,t,o,i,u){var f=a(e,n,r);return new Date(f.gy,f.gm-1,f.gd,t||0,o||0,i||0,u||0)}function y(e,n){return~~(e/n)}function p(e,n){return e-~~(e/n)*n}},{}],2:[function(e,n,r){n.exports=e("./index.js")},{"./index.js":1}]},{},[2])(2)}));</script>
+<style>
+/* ═══════════════════════════════════════════
+   AVA DESIGN SYSTEM — Warm Premium Identity
+   ═══════════════════════════════════════════ */
+:root {
+  /* Premium Minimalism — Luxury Fintech (visual only) */
+  --bg: #F5F1EA;
+  --bg-deep: #EBE6DC;
+  --card: #FFFCF7;
+  --card-elevated: #FFFFFF;
+  --ink: #252722;
+  --ink-soft: #4A4F45;
+  --muted: #8B8F84;
+  --line: #E4DED3;
+  --line-soft: #EFE9E0;
+  --primary: #2F3B32;
+  --primary-mid: #3D4A40;
+  --primary-soft: #E8EDE8;
+  --primary-glow: rgba(47, 59, 50, 0.14);
+  --in: #718B78;
+  --in-soft: #E8F0E9;
+  --in-deep: #5A735F;
+  --out: #C9827D;
+  --out-soft: #F8ECEA;
+  --out-deep: #B06B66;
+  --accent: #B49A70;
+  --accent-soft: #F4EFE6;
+  --info: #6B7C85;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-2xl: 28px;
+  --r-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(37, 39, 34, 0.04), 0 1px 1px rgba(37, 39, 34, 0.03);
+  --shadow-md: 0 6px 20px -6px rgba(37, 39, 34, 0.1), 0 2px 8px -2px rgba(37, 39, 34, 0.05);
+  --shadow-lg: 0 16px 40px -12px rgba(37, 39, 34, 0.14), 0 6px 16px -6px rgba(37, 39, 34, 0.06);
+  --shadow-primary: 0 12px 32px -8px rgba(47, 59, 50, 0.28);
+  --space-page: 18px;
+  --nav-h: 70px;
+  --ease-out: cubic-bezier(.22, .9, .28, 1);
+  --ease-spring: cubic-bezier(.22, 1.1, .28, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #161816;
+  --bg-deep: #101210;
+  --card: #1E221E;
+  --card-elevated: #262B26;
+  --ink: #F3EFE6;
+  --ink-soft: #C5C1B6;
+  --muted: #8B8F84;
+  --line: #2E342E;
+  --line-soft: #252A25;
+  --primary: #A8BFA9;
+  --primary-mid: #8FA892;
+  --primary-soft: #243028;
+  --primary-glow: rgba(168, 191, 169, 0.18);
+  --in: #8FB396;
+  --in-soft: #243028;
+  --out: #D4A09B;
+  --out-soft: #322826;
+  --accent: #C9B48A;
+  --accent-soft: #2A2820;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-md: 0 6px 20px -6px rgba(0,0,0,0.35);
+  --shadow-lg: 0 16px 40px -12px rgba(0,0,0,0.45);
+  --shadow-primary: 0 12px 32px -8px rgba(168, 191, 169, 0.22);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  transition:background .4s var(--ease-out),color .4s var(--ease-out);
+  font-weight:400;line-height:1.65;letter-spacing:-0.01em;
+}
+
+/* ─── Welcome — Premium entry (visual only) ─── */
+.welcome{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(180,154,112,.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 20% 80%, rgba(113,139,120,.12), transparent 50%),
+    linear-gradient(160deg, #1E2620 0%, #2A332C 45%, #1A201C 100%);
+  transition:opacity .6s var(--ease-out),visibility .6s var(--ease-out);
+  overflow:hidden;
+}
+.welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome::before,.welcome::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.welcome::before{
+  width:520px;height:520px;top:-180px;right:-160px;
+  background:radial-gradient(circle,rgba(180,154,112,.16),transparent 68%);
+  animation:orbFloat 8s ease-in-out infinite alternate;
+}
+.welcome::after{
+  width:380px;height:380px;bottom:-140px;left:-120px;
+  background:radial-gradient(circle,rgba(255,255,255,.05),transparent 70%);
+  animation:orbFloat 10s ease-in-out infinite alternate-reverse;
+}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(12px,-18px) scale(1.04)}}
+.welcome-inner{position:relative;z-index:2;text-align:center;padding:40px 32px}
+.logo-wrap{position:relative;display:inline-block}
+.logo-glow{
+  position:absolute;inset:-40px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,154,112,.4) 0%,transparent 70%);
+  animation:glowPulse 1.8s var(--ease-out) both;pointer-events:none;
+}
+@keyframes glowPulse{0%{opacity:0;transform:scale(.5)}45%{opacity:1;transform:scale(1.08)}100%{opacity:.55;transform:scale(1)}}
+.logo{
+  font-size:88px;font-weight:800;color:#F5F1EA;
+  text-shadow:0 10px 40px rgba(0,0,0,.28);line-height:1;letter-spacing:-2px;
+  animation:logoIn 1.2s var(--ease-spring) both;
+}
+.logo span{color:#B49A70;display:inline-block;animation:spanIn 1.2s .12s var(--ease-spring) both}
+@keyframes logoIn{0%{opacity:0;transform:scale(.7) translateY(16px)}55%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes spanIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.tagline{margin-top:20px;font-size:15px;color:rgba(245,241,234,.72);font-weight:400;letter-spacing:.4px;animation:fadeUp .75s .5s var(--ease-out) both}
+.divider{width:40px;height:2px;border-radius:99px;background:linear-gradient(90deg,#B49A70,transparent);margin:22px auto 0;animation:fadeUp .65s .65s var(--ease-out) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce) {
+  .logo, .logo span, .logo-glow, .tagline, .divider,
+  .welcome::before, .welcome::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+
+/* ─── App Shell ─── */
+.app{
+  max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);
+  position:relative;padding-bottom:calc(var(--nav-h) + 16px);
+  width:100%;
+}
+
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px var(--space-page) 12px;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(20px) saturate(1.3);
+  border-bottom:1px solid color-mix(in srgb, var(--line) 50%, transparent);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.4px;color:var(--ink)}
+.brand-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--primary));
+  box-shadow:0 0 0 3px var(--primary-glow), 0 0 12px rgba(180,154,112,.25);
+}
+.topbar-actions{display:flex;gap:8px}
+.icon-btn{
+  width:40px;height:40px;border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink-soft);
+  transition:transform .2s var(--ease-out),background .2s,border-color .2s,box-shadow .2s;
+  box-shadow:var(--shadow-sm);
+}
+.icon-btn:active{transform:scale(.94);background:var(--primary-soft)}
+.icon-btn svg{width:18px;height:18px}
+
+/* ─── Pages ─── */
+.page{display:none;padding-bottom:12px;animation:pageIn .3s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ─── Balance Card ─── */
+.balance-card{
+  margin:6px var(--space-page) 20px;padding:26px 24px 20px;border-radius:var(--r-2xl);
+  background:
+    radial-gradient(ellipse 90% 80% at 85% 0%, rgba(180,154,112,.2), transparent 50%),
+    linear-gradient(155deg, #252722 0%, #2F3B32 48%, #232A25 100%);
+  color:#F5F1EA;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-primary);
+  border:1px solid rgba(180,154,112,.12);
+}
+.balance-card::before{
+  content:'';position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,154,112,.14),transparent 68%);
+  top:-90px;left:-50px;pointer-events:none;
+}
+.balance-card::after{
+  content:'';position:absolute;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.05),transparent 70%);
+  bottom:-55px;right:-35px;pointer-events:none;
+}
+.balance-label{font-size:12px;opacity:.7;position:relative;z-index:2;font-weight:500;letter-spacing:.5px}
+.balance-value{
+  font-size:34px;font-weight:800;margin-top:6px;direction:ltr;text-align:right;
+  position:relative;z-index:2;letter-spacing:-.8px;line-height:1.15;font-variant-numeric:tabular-nums;
+}
+.balance-value.neg{color:#E8B4AE}
+.balance-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;position:relative;z-index:2}
+.mini{border-radius:var(--r-md);padding:13px 14px;backdrop-filter:blur(12px) saturate(1.1)}
+.mini.in{background:rgba(113,139,120,.22);border:1px solid rgba(113,139,120,.28)}
+.mini.out{background:rgba(201,130,125,.18);border:1px solid rgba(201,130,125,.25)}
+.mini-label{display:block;font-size:11px;opacity:.8;font-weight:500;letter-spacing:.2px}
+.mini-value{display:block;font-size:16px;font-weight:700;margin-top:4px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ─── Toolbar ─── */
+.toolbar{padding:0 var(--space-page) 12px;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  padding:8px 14px;border-radius:var(--r-full);border:1.5px solid var(--line);
+  background:var(--card);font-family:inherit;font-size:12.5px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all .22s ease;box-shadow:var(--shadow-sm);
+}
+.chip.active{
+  background:var(--primary);color:#F5F1EA;border-color:var(--primary);
+  box-shadow:0 4px 14px -3px var(--primary-glow);
+}
+.chip:active{transform:scale(.96)}
+.search{
+  width:100%;padding:12px 16px;border-radius:var(--r-lg);border:1.5px solid var(--line);
+  background:var(--card);font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;
+  transition:all .22s ease;box-shadow:var(--shadow-sm);
+}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(180,154,112,.18)}
+.search::placeholder{color:var(--muted)}
+
+/* ─── List Items ─── */
+.list{padding:0 var(--space-page);display:flex;flex-direction:column;gap:8px}
+.item-wrap{position:relative;overflow:hidden;border-radius:var(--r-lg)}
+.item-actions{position:absolute;inset:0;z-index:0}
+.item-action{
+  position:absolute;top:0;bottom:0;width:76px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;color:#fff;
+}
+.item-action.edit{left:0;background:var(--in)}
+.item-action.delete{right:0;background:var(--out)}
+.item{
+  display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:13px 14px;
+  cursor:pointer;transition:transform .25s ease,box-shadow .2s ease;
+  position:relative;z-index:1;touch-action:pan-y;box-shadow:var(--shadow-sm);
+}
+.item:active{box-shadow:var(--shadow-md)}
+.item.swiped-left{transform:translateX(-76px)}
+.item.swiped-right{transform:translateX(76px)}
+.item-icon{
+  width:42px;height:42px;flex:0 0 42px;border-radius:var(--r-md);
+  display:grid;place-items:center;font-size:16px;font-weight:700;
+}
+.item-icon.in{background:var(--in-soft);color:var(--in)}
+.item-icon.out{background:var(--out-soft);color:var(--out)}
+.item-main{flex:1;min-width:0}
+.item-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.item-meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.item-amount{font-size:13.5px;font-weight:700;direction:ltr;white-space:nowrap}
+.item-amount.in{color:var(--in)}.item-amount.out{color:var(--out)}
+
+.empty{text-align:center;padding:56px 24px;color:var(--muted)}
+.empty-icon{font-size:44px;margin-bottom:14px;opacity:.5;filter:grayscale(.2)}
+.empty p{font-size:14.5px;font-weight:600;color:var(--ink-soft)}
+.empty span{font-size:12.5px;display:block;margin-top:6px;line-height:1.6;opacity:.8}
+
+/* ─── FAB ─── */
+.fab{
+  position:fixed;bottom:calc(var(--nav-h) + 14px);left:50%;transform:translateX(-50%);
+  width:58px;height:58px;border-radius:50%;border:none;
+  background:linear-gradient(145deg,var(--primary-mid),var(--primary));color:#F5F1EA;
+  font-size:28px;font-weight:300;cursor:pointer;z-index:50;
+  box-shadow:var(--shadow-primary), 0 0 0 1px rgba(180,154,112,.15);
+  display:none;place-items:center;
+  transition:transform .25s var(--ease-out),box-shadow .25s;
+}
+.fab:active{transform:translateX(-50%) scale(.92)}
+.page[data-page="home"].active ~ .fab{display:grid}
+
+/* ─── Bottom Nav ─── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;
+  background:color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter:blur(20px) saturate(1.2);
+  border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-around;
+  padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  z-index:60;box-shadow:0 -8px 28px -12px rgba(37,39,34,.08);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:6px 0;border:none;background:none;font-family:inherit;
+  font-size:10.5px;font-weight:600;color:var(--muted);cursor:pointer;
+  transition:color .22s var(--ease-out);letter-spacing:.1px;
+}
+.nav-item.active{color:var(--primary)}
+.nav-item svg{width:22px;height:22px;transition:transform .22s var(--ease-out),opacity .22s}
+.nav-item.active svg{transform:scale(1.06)}
+.nav-item:not(.active) svg{opacity:.75}
+
+/* ─── Modal / Sheet ─── */
+.modal{position:fixed;inset:0;z-index:80;display:none}
+.modal.open{display:block}
+.modal-backdrop{position:absolute;inset:0;background:rgba(30,40,28,.45);backdrop-filter:blur(4px);animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{
+  position:absolute;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;
+  background:var(--card);border-radius:var(--r-2xl) var(--r-2xl) 0 0;
+  padding:18px 20px 30px;max-height:92vh;overflow-y:auto;
+  animation:slideUp .34s var(--ease-out);
+  box-shadow:0 -12px 48px -10px rgba(37,39,34,.18);
+  border:1px solid var(--line-soft);border-bottom:none;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-handle{width:36px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheet-head h3{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.close-btn{
+  width:32px;height:32px;border-radius:var(--r-sm);border:none;
+  background:var(--bg);color:var(--muted);font-size:17px;cursor:pointer;transition:all .2s;
+}
+.close-btn:active{background:var(--line);color:var(--ink)}
+
+.type-toggle{display:flex;background:var(--bg);border-radius:var(--r-lg);padding:4px;margin-bottom:16px}
+.type-toggle button{
+  flex:1;padding:11px 0;border:none;background:transparent;border-radius:var(--r-md);
+  font-family:inherit;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .22s ease;
+}
+.type-toggle button.active[data-type="in"]{background:var(--in);color:#fff;box-shadow:0 4px 12px -3px rgba(74,124,89,.4)}
+.type-toggle button.active[data-type="out"]{background:var(--out);color:#fff;box-shadow:0 4px 12px -3px rgba(196,112,90,.4)}
+
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.2px}
+.field input,.field select{
+  width:100%;padding:12px 14px;border-radius:var(--r-md);border:1.5px solid var(--line);
+  background:var(--bg);font-family:inherit;font-size:14px;color:var(--ink);outline:none;
+  transition:all .2s ease;
+}
+.field input:focus,.field select:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3.5px rgba(180,154,112,.18)}
+.field input::placeholder{color:var(--muted);opacity:.7}
+.amount-input{font-size:22px !important;font-weight:800;direction:ltr;text-align:right;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+
+.save-btn{
+  width:100%;padding:15px;border-radius:var(--r-lg);border:none;
+  background:linear-gradient(145deg,var(--primary-mid),var(--primary));color:#F5F1EA;
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;
+  transition:transform .22s var(--ease-out),opacity .22s,box-shadow .22s;
+  box-shadow:var(--shadow-primary);letter-spacing:.2px;
+}
+.save-btn:active{transform:scale(.98);opacity:.92}
+
+/* ─── Settings ─── */
+.settings-list{padding:4px var(--space-page) 16px;display:flex;flex-direction:column;gap:6px}
+.settings-item{
+  display:flex;align-items:center;gap:14px;padding:14px 15px;border-radius:var(--r-lg);
+  background:var(--card);border:1px solid var(--line-soft);cursor:pointer;
+  transition:all .2s ease;box-shadow:var(--shadow-sm);
+}
+.settings-item:active{transform:scale(.985);background:var(--bg)}
+.settings-icon{
+  width:42px;height:42px;border-radius:var(--r-md);background:var(--primary-soft);
+  display:grid;place-items:center;font-size:18px;
+}
+.settings-title{font-size:13.5px;font-weight:600;color:var(--ink)}
+.settings-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ─── Persons ─── */
+.person-card{
+  display:flex;align-items:center;gap:13px;padding:14px 15px;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:var(--r-lg);cursor:pointer;
+  transition:all .2s ease;box-shadow:var(--shadow-sm);
+}
+.person-card:active{transform:scale(.985)}
+.person-avatar{
+  width:44px;height:44px;border-radius:var(--r-md);
+  background:linear-gradient(145deg,var(--primary-mid),var(--primary));
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;
+  box-shadow:0 4px 12px -3px var(--primary-glow);
+}
+.person-info{flex:1}
+.person-name{font-weight:600;font-size:14px;color:var(--ink)}
+.person-stats{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ─── Calendar ─── */
+.cal-header{display:flex;align-items:center;justify-content:space-between;padding:12px var(--space-page)}
+.cal-header h3{font-size:15.5px;font-weight:700;color:var(--ink)}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{
+  width:34px;height:34px;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--card);cursor:pointer;font-size:15px;color:var(--ink);box-shadow:var(--shadow-sm);
+}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:0 12px 14px}
+.cal-day-name{text-align:center;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 0}
+.cal-day{
+  aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:var(--r-sm);font-size:12.5px;font-weight:500;cursor:pointer;
+  transition:all .15s ease;color:var(--ink);
+}
+.cal-day:hover{background:var(--primary-soft)}
+.cal-day.today{background:var(--primary);color:#fff;font-weight:700;box-shadow:0 3px 10px -2px var(--primary-glow)}
+.cal-day.other{opacity:.3}
+.cal-day .g{font-size:8.5px;opacity:.6;font-weight:400}
+
+/* ─── Report ─── */
+.report-card{
+  margin:8px 0;padding:16px;background:var(--card);border:1px solid var(--line-soft);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+}
+.report-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;letter-spacing:.2px}
+.report-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13.5px;color:var(--ink)}
+.report-row .val{font-weight:700;direction:ltr}
+
+/* ─── Theme ─── */
+.theme-options{display:flex;gap:8px;padding:4px 0}
+.theme-btn{
+  flex:1;padding:14px 8px;border-radius:var(--r-lg);border:2px solid var(--line);
+  background:var(--bg);font-family:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;text-align:center;color:var(--ink);transition:all .2s ease;
+}
+.theme-btn.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+
+/* ─── Toast ─── */
+#toast{
+  position:fixed;bottom:calc(var(--nav-h) + 24px);left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:var(--r-full);
+  font-size:13px;font-weight:500;z-index:300;opacity:0;pointer-events:none;
+  transition:all .3s cubic-bezier(.22,.8,.28,1);white-space:nowrap;
+  box-shadow:var(--shadow-lg);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─── Help ─── */
+.help-content{padding:4px 2px 12px;line-height:1.85;font-size:13.5px;color:var(--ink)}
+.help-content h4{margin:16px 0 6px;font-size:14px;color:var(--primary);font-weight:700}
+.help-content p{margin-bottom:8px;color:var(--ink-soft)}
+
+body.capturing .toolbar,body.capturing .item-del,body.capturing .fab,body.capturing .bottom-nav{display:none!important}
+
+/* Page headers */
+.page-header{padding:12px var(--space-page);display:flex;justify-content:space-between;align-items:center}
+.page-header h2{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+
+.today-strip{
+  margin:0 var(--space-page) 10px;padding:12px 14px;border-radius:var(--r-lg);
+  background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--ink-soft);
+}
+.today-strip strong{color:var(--ink);font-weight:700}
+.today-strip .pos{color:var(--in);font-weight:700}
+.today-strip .neg{color:var(--out);font-weight:700}
+.backup-status{
+  margin:0 var(--space-page) 12px;padding:10px 14px;border-radius:var(--r-md);
+  background:var(--accent-soft);border:1px solid var(--line);font-size:12px;color:var(--ink-soft);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.backup-status.warn{background:var(--out-soft);border-color:rgba(196,112,90,.35);color:var(--out-deep)}
+.backup-status button{
+  border:none;background:var(--primary);color:#fff;padding:6px 12px;border-radius:var(--r-full);
+  font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.confirm-box{
+  position:absolute;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;
+  background:var(--card);border-radius:var(--r-2xl) var(--r-2xl) 0 0;
+  padding:22px 20px 28px;z-index:90;box-shadow:var(--shadow-lg);
+  animation:slideUp .28s cubic-bezier(.22,.9,.28,1);
+}
+.confirm-box h3{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.confirm-box p{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin-bottom:18px}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions button{flex:1;padding:13px;border-radius:var(--r-lg);border:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.confirm-actions .cancel{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.confirm-actions .ok{background:var(--out);color:#fff}
+.confirm-actions .ok.safe{background:var(--primary)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — Mobile / Tablet / Desktop
+   ═══════════════════════════════════════════ */
+
+/* Mobile small (≤360px) */
+@media (max-width:360px) {
+  :root { --space-page: 12px; --nav-h: 64px; }
+  .logo { font-size: 68px; }
+  .balance-value { font-size: 26px; }
+  .balance-card { padding: 18px 16px 14px; margin: 4px var(--space-page) 14px; }
+  .mini-value { font-size: 14px; }
+  .item { padding: 11px 12px; gap: 10px; }
+  .item-icon { width: 38px; height: 38px; flex: 0 0 38px; font-size: 14px; }
+  .item-title { font-size: 13px; }
+  .chip { padding: 7px 11px; font-size: 12px; }
+  .fab { width: 52px; height: 52px; font-size: 24px; }
+  .sheet { padding: 14px 14px 24px; }
+  .nav-item { font-size: 10px; }
+  .nav-item svg { width: 20px; height: 20px; }
+  .settings-item { padding: 12px 12px; gap: 11px; }
+  .settings-icon { width: 38px; height: 38px; font-size: 16px; }
+  .person-avatar { width: 40px; height: 40px; font-size: 14px; }
+  .cal-day { font-size: 11.5px; }
+  .enter-btn { padding: 12px 36px; font-size: 14.5px; }
+}
+
+/* Mobile standard (already base styles — 361px to 519px) */
+
+/* Large phone / small tablet (520px+) */
+@media (min-width:520px) {
+  body { background: var(--bg-deep); }
+  .app {
+    max-width: 520px;
+    box-shadow: var(--shadow-lg);
+    border-radius: 0;
+    min-height: 100vh;
+  }
+  .bottom-nav { max-width: 520px; }
+  .sheet { max-width: 520px; }
+  .fab { bottom: calc(var(--nav-h) + 16px); }
+}
+
+/* Tablet (768px+) */
+@media (min-width:768px) {
+  :root { --space-page: 20px; --nav-h: 72px; }
+  body {
+    background: var(--bg-deep);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+  .app {
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+    border-left: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+  }
+  .bottom-nav { max-width: 640px; }
+  .sheet { max-width: 560px; border-radius: var(--r-2xl); margin-bottom: 24px; bottom: auto; top: 50%; transform: translateY(-50%); max-height: 85vh; animation: fadeScale .28s ease; }
+  @keyframes fadeScale { from { opacity: 0; transform: translateY(-50%) scale(.96); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
+  .modal.open .sheet { /* keep transform from animation */ }
+  .balance-card { padding: 26px 28px 20px; margin: 8px var(--space-page) 22px; }
+  .balance-value { font-size: 36px; }
+  .mini { padding: 14px 16px; }
+  .mini-value { font-size: 17px; }
+  .item { padding: 15px 16px; }
+  .item-icon { width: 46px; height: 46px; flex: 0 0 46px; }
+  .item-title { font-size: 14.5px; }
+  .chip { padding: 9px 16px; font-size: 13px; }
+  .search { padding: 13px 18px; font-size: 14px; }
+  .fab { width: 60px; height: 60px; font-size: 28px; }
+  .nav-item { font-size: 11.5px; gap: 4px; }
+  .nav-item svg { width: 24px; height: 24px; }
+  .settings-item { padding: 16px 18px; }
+  .settings-icon { width: 46px; height: 46px; font-size: 20px; }
+  .person-avatar { width: 48px; height: 48px; font-size: 17px; }
+  .page-header h2 { font-size: 19px; }
+  .cal-grid { gap: 6px; padding: 0 16px 18px; }
+  .cal-day { font-size: 14px; border-radius: var(--r-md); }
+  .cal-day .g { font-size: 10px; }
+  .sheet-handle { display: none; }
+  .topbar { padding: 16px var(--space-page) 12px; }
+  .brand { font-size: 20px; }
+  .field input, .field select { padding: 13px 16px; font-size: 14.5px; }
+  .save-btn { padding: 15px; font-size: 15px; }
+  .report-card { padding: 18px; }
+  .help-content { font-size: 14.5px; }
+  /* Modal backdrop click area */
+  .modal-backdrop { cursor: pointer; }
+}
+
+/* Laptop (1024px+) */
+@media (min-width:1024px) {
+  :root { --space-page: 24px; }
+  .app {
+    max-width: 720px;
+    margin: 20px auto;
+    min-height: calc(100vh - 40px);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+  }
+  .bottom-nav {
+    max-width: 720px;
+    border-radius: 0 0 var(--r-xl) var(--r-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 100%;
+  }
+  .sheet { max-width: 480px; }
+  .balance-card { border-radius: var(--r-2xl); }
+  .list { gap: 10px; }
+  .item:hover { box-shadow: var(--shadow-md); border-color: var(--line); }
+  .settings-item:hover { border-color: var(--line); box-shadow: var(--shadow-md); }
+  .person-card:hover { box-shadow: var(--shadow-md); border-color: var(--line); }
+  .chip:hover { border-color: var(--primary-mid); color: var(--primary); }
+  .chip.active:hover { color: #fff; }
+  .icon-btn:hover { background: var(--primary-soft); border-color: var(--primary-mid); color: var(--primary); }
+  .fab:hover { transform: translateX(-50%) translateY(-3px); box-shadow: 0 14px 32px -6px rgba(61,90,64,.45); }
+  .nav-item:hover { color: var(--primary-mid); }
+  /* Desktop-friendly form density */
+  .field { margin-bottom: 14px; }
+  .type-toggle button { padding: 12px 0; font-size: 14px; }
+}
+
+/* Desktop / large screens (1366px+) */
+@media (min-width:1366px) {
+  body {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(61,90,64,.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(196,163,90,.05) 0%, transparent 50%),
+      var(--bg-deep);
+  }
+  .app {
+    max-width: 800px;
+    margin: 28px auto;
+    min-height: calc(100vh - 56px);
+    border-radius: 20px;
+  }
+  .bottom-nav { max-width: 800px; border-radius: 0 0 20px 20px; }
+  .balance-card {
+    padding: 28px 32px 22px;
+    margin: 10px var(--space-page) 24px;
+  }
+  .balance-value { font-size: 38px; }
+  .balance-row { gap: 14px; margin-top: 20px; }
+  .mini { padding: 14px 18px; border-radius: var(--r-lg); }
+  .mini-value { font-size: 18px; }
+  .toolbar { gap: 10px; padding: 0 var(--space-page) 14px; }
+  .item { padding: 16px 18px; border-radius: var(--r-xl); }
+  .item-icon { width: 48px; height: 48px; flex: 0 0 48px; border-radius: var(--r-lg); font-size: 17px; }
+  .item-title { font-size: 15px; }
+  .item-meta { font-size: 12px; }
+  .item-amount { font-size: 14.5px; }
+  .settings-list { gap: 8px; padding: 4px var(--space-page) 20px; }
+  .settings-item { padding: 16px 20px; border-radius: var(--r-xl); }
+  .person-card { padding: 16px 18px; border-radius: var(--r-xl); }
+  .cal-grid { gap: 8px; padding: 0 20px 20px; }
+  .cal-day { font-size: 15px; }
+  .sheet { max-width: 520px; padding: 20px 22px 32px; }
+  .page-header { padding: 16px var(--space-page); }
+  .page-header h2 { font-size: 20px; }
+  .topbar { padding: 18px var(--space-page) 14px; }
+  .brand { font-size: 21px; }
+  .fab { width: 62px; height: 62px; font-size: 30px; bottom: calc(var(--nav-h) + 20px); }
+  .nav-item { font-size: 12px; padding: 8px 0; }
+  .nav-item svg { width: 24px; height: 24px; }
+  .empty { padding: 64px 32px; }
+  .empty-icon { font-size: 52px; }
+  .empty p { font-size: 16px; }
+  .report-card { padding: 20px; border-radius: var(--r-xl); }
+  .report-title { font-size: 13px; }
+  .report-row { font-size: 14.5px; padding: 6px 0; }
+}
+
+/* Extra large (1920px+) */
+@media (min-width:1920px) {
+  .app {
+    max-width: 860px;
+    margin: 40px auto;
+    min-height: calc(100vh - 80px);
+  }
+  .bottom-nav { max-width: 860px; }
+  .balance-value { font-size: 42px; }
+  .sheet { max-width: 540px; }
+}
+
+/* Prevent horizontal overflow everywhere */
+html, body { overflow-x: hidden; max-width: 100vw; }
+.app, .list, .toolbar, .settings-list, .sheet { max-width: 100%; }
+img, canvas, svg { max-width: 100%; height: auto; }
+
+/* Touch targets — ensure min 44px on interactive elements for mobile */
+@media (max-width:767px) {
+  .chip { min-height: 36px; }
+  .icon-btn { min-width: 40px; min-height: 40px; }
+  .nav-item { min-height: 48px; }
+  .save-btn { min-height: 48px; }
+  .item-action { min-width: 76px; }
+  .close-btn { min-width: 36px; min-height: 36px; }
+}
+
+/* Sheet on tablet+: center as dialog rather than bottom sheet */
+@media (min-width:768px) {
+  .sheet {
+    position: absolute;
+    bottom: auto;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 520px;
+    border-radius: var(--r-2xl);
+    max-height: 88vh;
+    animation: dialogIn .28s cubic-bezier(.22,.9,.28,1);
+  }
+  @keyframes dialogIn {
+    from { opacity: 0; transform: translate(-50%, -48%) scale(.96); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  .sheet-handle { display: none; }
+}
+
+/* Landscape phones */
+@media (max-height:500px) and (orientation:landscape) {
+  .welcome-inner { padding: 16px; }
+  .logo { font-size: 48px; }
+  .tagline { margin-top: 8px; font-size: 13px; }
+  .divider { margin: 12px auto 0; }
+  .enter-btn { margin-top: 16px; padding: 10px 32px; }
+  .balance-card { padding: 14px 16px; margin-bottom: 10px; }
+  .balance-value { font-size: 24px; }
+  .balance-row { margin-top: 10px; }
+  .sheet { max-height: 95vh; }
+  .fab { width: 48px; height: 48px; font-size: 22px; bottom: calc(var(--nav-h) + 8px); }
+}
+</style>
+</head>
+<body>
+
+<!-- خوش‌آمدگویی -->
+<div class="welcome" id="welcome">
+  <div class="welcome-inner">
+    <div class="logo-wrap">
+      <div class="logo-glow"></div>
+      <div class="logo">آ<span>وا</span></div>
+    </div>
+    <p class="tagline" data-i18n="tagline">رفیق مالی همیشگی‌ات</p>
+    <div class="divider"></div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>آوا</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="quickBackup" title="پشتیبان سریع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- خانه -->
+  <div class="page active" data-page="home" id="pageHome">
+    <section class="balance-card">
+      <div class="balance-label" data-i18n="totalBalance">موجودی کل</div>
+      <div class="balance-value" id="balanceValue">۰</div>
+      <div class="balance-row">
+        <div class="mini in">
+          <span class="mini-label" data-i18n="income">دریافت‌ها</span>
+          <span class="mini-value" id="totalIn">۰</span>
+        </div>
+        <div class="mini out">
+          <span class="mini-label" data-i18n="expense">پرداخت‌ها</span>
+          <span class="mini-value" id="totalOut">۰</span>
+        </div>
+      </div>
+    </section>
+    <div class="today-strip" id="todayStrip"></div>
+    <div class="backup-status" id="backupStatus"></div>
+    <div class="toolbar">
+      <div class="chips" id="homeChips">
+        <button class="chip active" data-filter="all" data-i18n="all">همه</button>
+        <button class="chip" data-filter="in" data-i18n="incomeOne">دریافت</button>
+        <button class="chip" data-filter="out" data-i18n="expenseOne">پرداخت</button>
+        <button class="chip" id="homeReportBtn" data-i18n="reports">گزارش</button>
+      </div>
+      <input class="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در عنوان، شخص یا توضیحات…">
+    </div>
+    <div class="list" id="txList"></div>
+  </div>
+
+  <!-- اشخاص -->
+  <div class="page" data-page="persons" id="pagePersons">
+    <div class="page-header">
+      <h2 data-i18n="persons">اشخاص</h2>
+      <button class="chip" id="addPersonBtn" style="padding:8px 16px" data-i18n="newPerson">+ شخص جدید</button>
+    </div>
+    <div class="list" id="personsList" style="padding-bottom:20px"></div>
+  </div>
+
+  <!-- تقویم -->
+  <div class="page" data-page="calendar" id="pageCalendar">
+    <div class="cal-header">
+      <div class="cal-nav">
+        <button id="calPrev">‹</button>
+        <button id="calNext">›</button>
+      </div>
+      <h3 id="calTitle">—</h3>
+      <button class="chip" id="calToday" style="padding:6px 12px;font-size:12px" data-i18n="today">امروز</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="list" id="calTxList" style="padding-top:4px"></div>
+  </div>
+
+  <!-- تنظیمات -->
+  <div class="page" data-page="settings" id="pageSettings">
+    <div class="page-header"><h2 data-i18n="settings">تنظیمات</h2></div>
+    <div class="settings-list">
+      <div class="settings-item" data-action="language">
+        <div class="settings-icon">🌐</div>
+        <div><div class="settings-title" data-i18n="language">زبان</div><div class="settings-desc" data-i18n="languageDesc">فارسی، English، کوردی</div></div>
+      </div>
+      <div class="settings-item" data-action="funds">
+        <div class="settings-icon">🏦</div>
+        <div><div class="settings-title" data-i18n="funds">صندوق‌ها و حساب‌ها</div><div class="settings-desc" data-i18n="fundsDesc">مدیریت صندوق‌های مالی</div></div>
+      </div>
+      <div class="settings-item" data-action="reports">
+        <div class="settings-icon">📊</div>
+        <div><div class="settings-title" data-i18n="reports">گزارش‌گیری</div><div class="settings-desc" data-i18n="reportsDesc">روزانه، هفتگی، ماهانه و شخصی</div></div>
+      </div>
+      <div class="settings-item" data-action="theme">
+        <div class="settings-icon">🎨</div>
+        <div><div class="settings-title" data-i18n="theme">تم ظاهر</div><div class="settings-desc" data-i18n="themeDesc">روز، شب یا خودکار</div></div>
+      </div>
+      <div class="settings-item" data-action="notif">
+        <div class="settings-icon">🔔</div>
+        <div><div class="settings-title" data-i18n="notifications">اعلان‌ها و صدا</div><div class="settings-desc" data-i18n="notificationsDesc">تنظیم صداهای برنامه</div></div>
+      </div>
+      <div class="settings-item" data-action="help">
+        <div class="settings-icon">📖</div>
+        <div><div class="settings-title" data-i18n="help">راهنمای استفاده</div><div class="settings-desc" data-i18n="helpDesc">چطور با آوا کار کنیم؟</div></div>
+      </div>
+      <div class="settings-item" data-action="aboutapp">
+        <div class="settings-icon">💚</div>
+        <div><div class="settings-title" data-i18n="aboutApp">درباره آوا</div><div class="settings-desc" data-i18n="aboutAppDesc">آشنایی کوتاه با اپ</div></div>
+      </div>
+      <div class="settings-item" data-action="aboutus">
+        <div class="settings-icon">👨‍💻</div>
+        <div><div class="settings-title" data-i18n="aboutUs">درباره ما</div><div class="settings-desc" data-i18n="aboutUsDesc">سازنده و راه‌های ارتباطی</div></div>
+      </div>
+      <div class="settings-item" data-action="license">
+        <div class="settings-icon">🔑</div>
+        <div><div class="settings-title" data-i18n="licenseStatus">وضعیت لایسنس</div><div class="settings-desc" id="licenseSettingsDesc">—</div></div>
+      </div>
+      <div class="settings-item" data-action="backup">
+        <div class="settings-icon">💾</div>
+        <div><div class="settings-title" data-i18n="backup">پشتیبان و بازیابی</div><div class="settings-desc" data-i18n="backupDesc">JSON و CSV</div></div>
+      </div>
+      <div class="settings-item" data-action="trash">
+        <div class="settings-icon">♻️</div>
+        <div><div class="settings-title" data-i18n="trashBin">سطل بازیابی</div><div class="settings-desc" data-i18n="undoHint">حذف‌شده‌ها تا ۳۰ روز قابل بازیابی‌اند</div></div>
+      </div>
+      <div class="settings-item" data-action="clear" style="border-color:var(--out-soft)">
+        <div class="settings-icon" style="background:var(--out-soft)">🗑️</div>
+        <div><div class="settings-title" style="color:var(--out)" data-i18n="clearAll">پاک کردن همه داده‌ها</div><div class="settings-desc" data-i18n="clearAllDesc">حذف کامل اطلاعات</div></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" id="fab">+</button>
+</div>
+
+<!-- ناوبری -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span data-i18n="navHome">خانه</span>
+  </button>
+  <button class="nav-item" data-nav="persons">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span data-i18n="navPersons">اشخاص</span>
+  </button>
+  <button class="nav-item" data-nav="calendar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span data-i18n="navCalendar">تقویم</span>
+  </button>
+  <button class="nav-item" data-nav="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span data-i18n="navSettings">تنظیمات</span>
+  </button>
+</nav>
+
+<!-- مودال تراکنش -->
+<div class="modal" id="txModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 id="txModalTitle">ثبت تراکنش</h3>
+      <button class="close-btn" data-close>×</button>
+    </div>
+    <div class="type-toggle" id="typeToggle">
+      <button data-type="in" class="active">دریافت</button>
+      <button data-type="out">پرداخت</button>
+    </div>
+    <div class="field"><label>مبلغ (تومان)</label><input id="amountInput" class="amount-input" inputmode="numeric" placeholder="۰"></div>
+    <div class="field"><label>عنوان</label><input id="titleInput" placeholder="مثلاً: حقوق، خرید، قرض"></div>
+    <div class="field"><label>شخص</label><select id="personSelect"><option value="">— بدون شخص —</option></select></div>
+    <div class="field"><label>روش پرداخت / دریافت</label>
+      <select id="methodSelect">
+        <option value="کارت به کارت">کارت به کارت</option>
+        <option value="همراه بانک">همراه بانک</option>
+        <option value="نقدی">نقدی</option>
+        <option value="چکی">چکی</option>
+        <option value="سایر">سایر</option>
+      </select>
+    </div>
+    <div class="field"><label>صندوق / حساب</label><select id="fundSelect"></select></div>
+    <div class="field"><label>توضیحات (اختیاری)</label><input id="noteInput" placeholder="یادداشت کوتاه…"></div>
+    <div class="field"><label>تاریخ (شمسی)</label><input id="dateInput" type="text" placeholder="مثلاً ۱۴۰۳/۰۹/۲۸" dir="ltr" style="text-align:right"></div>
+    <button class="save-btn" id="saveBtn">ذخیره تراکنش</button>
+  </div>
+</div>
+
+<!-- مودال شخص -->
+<div class="modal" id="personModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="personModalTitle">شخص جدید</h3><button class="close-btn" data-close>×</button></div>
+    <div class="field"><label>نام شخص</label><input id="personNameInput" placeholder="مثلاً: آقای احمدی"></div>
+    <div class="field"><label>توضیح (اختیاری)</label><input id="personNoteInput" placeholder="شماره تماس یا یادداشت"></div>
+    <button class="save-btn" id="savePersonBtn">ذخیره</button>
+  </div>
+</div>
+
+<!-- جزئیات شخص -->
+<div class="modal" id="personDetailModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="personDetailTitle">—</h3><button class="close-btn" data-close>×</button></div>
+    <div id="personDetailStats" style="margin-bottom:14px"></div>
+    <div class="chips" id="personPeriodChips" style="margin-bottom:12px">
+      <button class="chip active" data-period="all">کلی</button>
+      <button class="chip" data-period="today">امروز</button>
+      <button class="chip" data-period="week">هفتگی</button>
+      <button class="chip" data-period="month">ماهانه</button>
+      <button class="chip" data-period="year">سالانه</button>
+    </div>
+    <div class="list" id="personTxList"></div>
+    <button class="save-btn" id="sharePersonReport" style="margin-top:12px;background:linear-gradient(145deg,#5B7A8C,#4A6575)">ارسال فاکتور / گزارش</button>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="save-btn" id="editPersonBtn" style="flex:1">ویرایش</button>
+      <button class="save-btn" id="deletePersonBtn" style="flex:1;background:linear-gradient(145deg,var(--out),var(--out-deep))">حذف شخص</button>
+    </div>
+  </div>
+</div>
+
+<!-- صندوق‌ها -->
+<div class="modal" id="fundsModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>صندوق‌ها و حساب‌ها</h3><button class="close-btn" data-close>×</button></div>
+    <div class="list" id="fundsList" style="margin-bottom:14px"></div>
+    <div class="field"><label>نام صندوق جدید</label><input id="newFundInput" placeholder="مثلاً: صندوق مهر، حساب ملت"></div>
+    <button class="save-btn" id="addFundBtn">افزودن صندوق</button>
+  </div>
+</div>
+
+<!-- گزارش -->
+<div class="modal" id="reportsModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>گزارش‌گیری</h3><button class="close-btn" data-close>×</button></div>
+    <div class="chips" id="reportPeriodChips" style="margin-bottom:12px">
+      <button class="chip active" data-rperiod="today">امروز</button>
+      <button class="chip" data-rperiod="week">هفتگی</button>
+      <button class="chip" data-rperiod="month">ماهانه</button>
+      <button class="chip" data-rperiod="all">کلی</button>
+      <button class="chip" data-rperiod="custom">بازه دلخواه</button>
+    </div>
+    <div id="customRangeBox" style="display:none;margin-bottom:12px;padding:14px;background:var(--bg);border-radius:var(--r-lg);border:1px solid var(--line)">
+      <div class="field" style="margin-bottom:8px"><label>از تاریخ (شمسی)</label><input id="reportFrom" type="text" placeholder="مثلاً ۱۴۰۳/۰۹/۰۱" dir="ltr" style="text-align:right"></div>
+      <div class="field" style="margin-bottom:8px"><label>تا تاریخ (شمسی)</label><input id="reportTo" type="text" placeholder="مثلاً ۱۴۰۳/۰۹/۳۰" dir="ltr" style="text-align:right"></div>
+      <button class="save-btn" id="applyCustomRange" style="padding:10px;font-size:13px">اعمال بازه</button>
+    </div>
+    <div id="reportContent"></div>
+    <button class="save-btn" id="exportReportPdf" style="margin-top:14px;background:linear-gradient(145deg,var(--out),var(--out-deep))">خروجی PDF گزارش</button>
+  </div>
+</div>
+
+<!-- زبان -->
+<div class="modal" id="langModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 data-i18n="language">زبان</h3><button class="close-btn" data-close>×</button></div>
+    <div class="theme-options" style="flex-direction:column;gap:10px">
+      <button class="theme-btn lang-btn" data-lang="fa" style="padding:16px">فارسی</button>
+      <button class="theme-btn lang-btn" data-lang="en" style="padding:16px">English</button>
+      <button class="theme-btn lang-btn" data-lang="ckb" style="padding:16px">کوردی سۆرانی</button>
+    </div>
+  </div>
+</div>
+
+<!-- تم -->
+<div class="modal" id="themeModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 data-i18n="theme">تم ظاهر</h3><button class="close-btn" data-close>×</button></div>
+    <div class="theme-options">
+      <button class="theme-btn" data-theme="light" data-i18n="themeLight">روز</button>
+      <button class="theme-btn" data-theme="dark" data-i18n="themeDark">شب</button>
+      <button class="theme-btn" data-theme="auto" data-i18n="themeAuto">خودکار</button>
+    </div>
+  </div>
+</div>
+
+<!-- اعلان -->
+<div class="modal" id="notifModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>تنظیمات صدا و اعلان</h3><button class="close-btn" data-close>×</button></div>
+    <div class="field" style="display:flex;align-items:center;justify-content:space-between">
+      <label style="margin:0">صدای موفقیت دریافت</label>
+      <input type="checkbox" id="soundIn" checked style="width:auto;accent-color:var(--primary)">
+    </div>
+    <div class="field" style="display:flex;align-items:center;justify-content:space-between">
+      <label style="margin:0">صدای موفقیت پرداخت</label>
+      <input type="checkbox" id="soundOut" checked style="width:auto;accent-color:var(--primary)">
+    </div>
+    <div class="field" style="display:flex;align-items:center;justify-content:space-between">
+      <label style="margin:0">صدای خطا</label>
+      <input type="checkbox" id="soundFail" checked style="width:auto;accent-color:var(--primary)">
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7">صداها هنگام ثبت موفق یا ناموفق پخش می‌شوند.</p>
+  </div>
+</div>
+
+<!-- راهنما -->
+<div class="modal" id="helpModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="helpModalTitle" data-i18n="help">راهنمای استفاده</h3><button class="close-btn" data-close>×</button></div>
+    <div class="help-content" id="helpModalBody"></div>
+  </div>
+</div>
+
+<!-- درباره اپ -->
+<div class="modal" id="aboutAppModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="aboutAppModalTitle" data-i18n="aboutApp">درباره آوا</h3><button class="close-btn" data-close>×</button></div>
+    <div class="help-content" id="aboutAppModalBody"></div>
+  </div>
+</div>
+
+<!-- درباره ما -->
+<div class="modal" id="aboutUsModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>درباره ما</h3><button class="close-btn" data-close>×</button></div>
+    <div class="help-content" style="text-align:center">
+      <div style="font-size:48px;margin-bottom:12px">👨‍💻</div>
+      <p style="font-size:18px;font-weight:700;margin-bottom:4px">سردار بابامیری</p>
+      <p style="color:var(--muted);margin-bottom:16px">سازنده آوا</p>
+      <p>برای پیشنهاد، گزارش مشکل یا حرف‌های خودمونی:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;align-items:center">
+        <a href="https://t.me/we135" target="_blank" style="display:inline-block;padding:12px 28px;background:var(--primary);color:#fff;border-radius:var(--r-lg);text-decoration:none;font-weight:600;box-shadow:var(--shadow-primary)">
+          تلگرام: @we135
+        </a>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">
+          <a href="tel:09142107136" style="display:inline-flex;align-items:center;gap:6px;padding:11px 18px;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-lg);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px">
+            ۰۹۱۴۲۱۰۷۱۳۶
+          </a>
+          <button id="copyPhoneBtn" style="padding:11px 16px;border-radius:var(--r-lg);border:1.5px solid var(--line);background:var(--bg);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)">
+            کپی شماره
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- پشتیبان -->
+<div class="modal" id="backupModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>پشتیبان و خروجی</h3><button class="close-btn" data-close>×</button></div>
+    <div class="settings-list" style="padding:0">
+      <div class="settings-item" id="doBackup"><div class="settings-icon">💾</div><div><div class="settings-title">ذخیره فایل پشتیبان (JSON)</div><div class="settings-desc">قابل بازیابی کامل</div></div></div>
+      <div class="settings-item" id="doRestore"><div class="settings-icon">♻️</div><div><div class="settings-title">بازیابی از فایل پشتیبان</div><div class="settings-desc">انتخاب فایل JSON</div></div></div>
+      <div class="settings-item" id="doCSV"><div class="settings-icon">📊</div><div><div class="settings-title">خروجی CSV</div><div class="settings-desc">برای Excel و Google Sheets</div></div></div>
+      <div class="settings-item" id="doImage"><div class="settings-icon">🖼️</div><div><div class="settings-title">ذخیره تصویر از دفترچه</div><div class="settings-desc">خروجی PNG</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- سطل بازیابی -->
+<div class="modal" id="trashModal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 data-i18n="trashBin">سطل بازیابی</h3><button class="close-btn" data-close>×</button></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px" data-i18n="undoHint">حذف‌شده‌ها تا ۳۰ روز قابل بازیابی‌اند</p>
+    <div class="list" id="trashList" style="margin-bottom:12px"></div>
+    <button class="save-btn" id="emptyTrashBtn" style="background:linear-gradient(145deg,var(--out),var(--out-deep))" data-i18n="emptyTrash">خالی کردن سطل</button>
+  </div>
+</div>
+
+<input type="file" id="restoreInput" accept=".json,application/json" style="display:none">
+
+<!-- لایسنس / آزمایشی -->
+<div class="modal" id="licenseModal">
+  <div class="modal-backdrop"></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3 id="licenseModalTitle" data-i18n="licenseTitle">وضعیت لایسنس</h3></div>
+    <div class="help-content" id="licenseIntroBody" style="padding:0 2px 8px;margin:0"></div>
+    <div id="licenseBody" style="padding:4px 2px 12px;line-height:1.75;font-size:13.5px"></div>
+    <div class="field" id="licensePinField">
+      <label data-i18n="licensePinLabel">کد فعال‌سازی (PIN)</label>
+      <input id="licensePinInput" placeholder="کد فعال‌سازی" dir="ltr" style="text-align:left;letter-spacing:1px;font-family:ui-monospace,monospace"/>
+    </div>
+    <button class="save-btn" id="licenseActivateBtn" data-i18n="licenseActivate">فعال‌سازی</button>
+    <p id="licenseMsg" style="margin-top:10px;font-size:12.5px;color:var(--muted)"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center">
+      <a href="https://t.me/we135" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:13px;font-weight:600">Telegram</a>
+      <a href="https://wa.me/989142107136" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600">WhatsApp</a>
+      <a href="tel:+989142107136" style="padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600">📞</a>
+    </div>
+    <button class="save-btn" id="licenseContinueReadonly" style="margin-top:12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);box-shadow:none" data-i18n="licenseReadonly">ادامه فقط مشاهده و پشتیبان</button>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal">
+  <div class="modal-backdrop" id="confirmBackdrop"></div>
+  <div class="confirm-box">
+    <h3 id="confirmTitle">تأیید</h3>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button class="cancel" id="confirmCancel">انصراف</button>
+      <button class="ok" id="confirmOk">تأیید</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const J = window.jalaali;
+const STORAGE = 'ava_data_v2';
+const THEME_KEY = 'ava_theme';
+const SOUND_KEY = 'ava_sounds';
+const LANG_KEY = 'ava_lang';
+const LAST_BACKUP_KEY = 'ava_last_backup';
+
+/* ═══════ AVA Licensing — offline only (never touches finance `main` record) ═══════
+ * 7-day trial + lifetime PIN activation, fully client-side.
+ * PIN plaintext is NOT embedded; only a precomputed SHA-256 digest is compared via Web Crypto.
+ * Activation entitlement is stored in IndexedDB key `license` + localStorage mirror.
+ * Security limitation: any pure client-side license can be bypassed by a determined user
+ * who edits storage or scripts. This is honest soft protection, not DRM.
+ */
+const LICENSE_KEY = 'license';
+const INSTALL_KEY = 'ava_install_id';
+const TRIAL_MS = 7 * 24 * 60 * 60 * 1000; // 168 hours
+const WARN_MS = 24 * 60 * 60 * 1000;
+// SHA-256 hex of (PIN_UPPERCASE + "ava-pin-v1") — PIN itself is not in source
+const PIN_DIGEST_HEX = '326907e3171eab67e9dac9ab064fceb4c1b26e818f62f2fd14d1c94614aebc93';
+const ENTITLEMENT_SALT = 'ava-entitlement-v1';
+
+let licenseState = {
+  status: 'unknown', // trial | active | expired
+  installId: null,
+  trialEndsAt: null,
+  trialStartedAt: null,
+  activatedAt: null,
+  activatedLocal: false,
+  entitlement: null, // sha256(installId + activatedAt + salt) when active
+  lastSeenAt: null,
+  clockRollback: false,
+  storageError: false,
+};
+
+function safeLocalGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function safeLocalSet(key, val) {
+  try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+}
+
+function getOrCreateStableId(key) {
+  let id = safeLocalGet(key);
+  if (!id) {
+    const a = new Uint8Array(16);
+    (window.crypto || crypto).getRandomValues(a);
+    id = [...a].map(b => b.toString(16).padStart(2, '0')).join('');
+    safeLocalSet(key, id);
+  }
+  return id;
+}
+
+function refreshLicenseStatusFromClock() {
+  // Mid-session recheck + light clock-rollback detection (not absolute offline protection)
+  if (licenseState.activatedLocal && licenseState.status === 'active') {
+    return licenseState.status;
+  }
+  const now = Date.now();
+  const lastSeen = Number(licenseState.lastSeenAt || 0);
+  if (lastSeen && now + 60000 < lastSeen) {
+    // Clock moved backwards more than 1 minute — do not grant extra trial time
+    licenseState.clockRollback = true;
+  } else {
+    licenseState.clockRollback = false;
+    licenseState.lastSeenAt = now;
+  }
+  if (licenseState.activatedLocal) {
+    licenseState.status = 'active';
+  } else if (licenseState.trialEndsAt) {
+    const ends = new Date(licenseState.trialEndsAt).getTime();
+    // If clock rolled back, keep expired once past ends relative to lastSeen
+    const ref = licenseState.clockRollback && lastSeen ? Math.max(now, lastSeen) : now;
+    licenseState.status = ref < ends ? 'trial' : 'expired';
+  } else if (licenseState.status !== 'active') {
+    // leave unknown until sync
+  }
+  return licenseState.status;
+}
+
+function canWriteFinance() {
+  refreshLicenseStatusFromClock();
+  return licenseState.status === 'active' || licenseState.status === 'trial';
+}
+
+function assertCanWrite() {
+  if (canWriteFinance()) return true;
+  openLicenseModal();
+  showToast(t('licenseNeedPin'));
+  return false;
+}
+
+function hasWebCrypto() {
+  return !!(window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function');
+}
+
+async function sha256Hex(str) {
+  if (!hasWebCrypto()) throw new Error('no_webcrypto');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function timingSafeEqualHex(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function verifyPinLocal(pin) {
+  const normalized = String(pin || '').trim().toUpperCase();
+  if (!normalized) return false;
+  const dig = await sha256Hex(normalized + 'ava-pin-v1');
+  return timingSafeEqualHex(dig, PIN_DIGEST_HEX);
+}
+
+async function buildEntitlement(installId, activatedAt) {
+  return sha256Hex(String(installId) + '|' + String(activatedAt) + '|' + ENTITLEMENT_SALT);
+}
+
+async function verifyEntitlement() {
+  if (!licenseState.activatedLocal || !licenseState.entitlement || !licenseState.activatedAt) return false;
+  const expected = await buildEntitlement(licenseState.installId, licenseState.activatedAt);
+  return timingSafeEqualHex(expected, licenseState.entitlement);
+}
+
+async function saveLicenseState() {
+  try {
+    if (!licenseState.lastSeenAt) licenseState.lastSeenAt = Date.now();
+    const payload = {
+      status: licenseState.status,
+      installId: licenseState.installId,
+      trialEndsAt: licenseState.trialEndsAt,
+      trialStartedAt: licenseState.trialStartedAt,
+      activatedAt: licenseState.activatedAt,
+      activatedLocal: licenseState.activatedLocal,
+      entitlement: licenseState.entitlement,
+      lastSeenAt: licenseState.lastSeenAt,
+      savedAt: Date.now(),
+    };
+    await idbSet(LICENSE_KEY, payload);
+    safeLocalSet('ava_license_mirror', JSON.stringify({
+      status: payload.status,
+      trialEndsAt: payload.trialEndsAt,
+      trialStartedAt: payload.trialStartedAt,
+      activatedLocal: payload.activatedLocal,
+      activatedAt: payload.activatedAt,
+      entitlement: payload.entitlement,
+      installId: payload.installId,
+      lastSeenAt: payload.lastSeenAt,
+    }));
+  } catch (e) {
+    console.warn('license save failed', e);
+    licenseState.storageError = true;
+  }
+}
+
+async function loadLicenseState() {
+  licenseState.storageError = false;
+  try {
+    const stored = await idbGet(LICENSE_KEY);
+    if (stored && typeof stored === 'object') {
+      licenseState = { ...licenseState, ...stored };
+    }
+  } catch (e) {
+    licenseState.storageError = true;
+  }
+  try {
+    const mirror = safeLocalGet('ava_license_mirror');
+    if (mirror) {
+      const m = JSON.parse(mirror);
+      if (!licenseState.trialEndsAt && m.trialEndsAt) licenseState.trialEndsAt = m.trialEndsAt;
+      if (!licenseState.trialStartedAt && m.trialStartedAt) licenseState.trialStartedAt = m.trialStartedAt;
+      if (m.lastSeenAt && (!licenseState.lastSeenAt || m.lastSeenAt > licenseState.lastSeenAt)) {
+        licenseState.lastSeenAt = m.lastSeenAt;
+      }
+      if (m.activatedLocal) {
+        licenseState.activatedLocal = true;
+        if (m.activatedAt) licenseState.activatedAt = m.activatedAt;
+        if (m.entitlement) licenseState.entitlement = m.entitlement;
+        if (m.installId && !licenseState.installId) licenseState.installId = m.installId;
+      }
+    }
+  } catch (_) {
+    licenseState.storageError = true;
+  }
+  // Prefer persisted installId from license storage; only create a new one when none exists
+  if (licenseState.installId) {
+    safeLocalSet(INSTALL_KEY, licenseState.installId);
+  } else {
+    try {
+      licenseState.installId = getOrCreateStableId(INSTALL_KEY);
+    } catch (e) {
+      licenseState.installId = 'fallback-' + Date.now();
+      licenseState.storageError = true;
+    }
+  }
+}
+
+function ensureLocalTrial() {
+  if (licenseState.activatedLocal) {
+    licenseState.status = 'active';
+    return;
+  }
+  const now = Date.now();
+  if (!licenseState.trialStartedAt || !licenseState.trialEndsAt) {
+    licenseState.trialStartedAt = now;
+    licenseState.trialEndsAt = new Date(now + TRIAL_MS).toISOString();
+    licenseState.status = 'trial';
+    return;
+  }
+  const ends = new Date(licenseState.trialEndsAt).getTime();
+  licenseState.status = now < ends ? 'trial' : 'expired';
+}
+
+async function syncLicense() {
+  await loadLicenseState();
+
+  if (licenseState.activatedLocal) {
+    const ok = await verifyEntitlement();
+    if (ok) {
+      licenseState.status = 'active';
+      await saveLicenseState();
+      return licenseState;
+    }
+    // Tampered entitlement → fall back to trial/expired based on timestamps (do not wipe finance)
+    licenseState.activatedLocal = false;
+    licenseState.entitlement = null;
+  }
+
+  ensureLocalTrial();
+  licenseState.lastSeenAt = Date.now();
+  await saveLicenseState();
+  return licenseState;
+}
+
+async function activateWithPin(pin) {
+  const trimmed = String(pin || '').trim();
+  if (!trimmed) {
+    throw Object.assign(new Error('invalid_pin'), { payload: { error: { code: 'invalid_pin' } } });
+  }
+  if (!hasWebCrypto()) {
+    throw Object.assign(new Error('no_webcrypto'), { payload: { error: { code: 'no_webcrypto' } } });
+  }
+  let ok;
+  try {
+    ok = await verifyPinLocal(trimmed);
+  } catch (e) {
+    if (e.message === 'no_webcrypto') throw Object.assign(new Error('no_webcrypto'), { payload: { error: { code: 'no_webcrypto' } } });
+    throw e;
+  }
+  if (!ok) {
+    throw Object.assign(new Error('invalid_pin'), { payload: { error: { code: 'invalid_pin' } } });
+  }
+  const activatedAt = Date.now();
+  licenseState.activatedAt = activatedAt;
+  licenseState.activatedLocal = true;
+  licenseState.status = 'active';
+  licenseState.lastSeenAt = activatedAt;
+  licenseState.entitlement = await buildEntitlement(licenseState.installId, activatedAt);
+  await saveLicenseState();
+  return { ok: true };
+}
+
+function trialMsLeft() {
+  if (!licenseState.trialEndsAt) return null;
+  return Math.max(0, new Date(licenseState.trialEndsAt).getTime() - Date.now());
+}
+
+function trialDaysLeft() {
+  const ms = trialMsLeft();
+  if (ms === null) return null;
+  return Math.max(0, Math.ceil(ms / 86400000));
+}
+
+function trialHoursLeft() {
+  const ms = trialMsLeft();
+  if (ms === null) return null;
+  return Math.max(0, Math.ceil(ms / 3600000));
+}
+
+function isFinalDayWarning() {
+  if (licenseState.status !== 'trial') return false;
+  const ms = trialMsLeft();
+  return ms !== null && ms > 0 && ms <= WARN_MS;
+}
+
+const SUPPORT_COPY_MSG = 'سلام، وقت بخیر.\nمن تمایل دارم اشتراک مادام‌العمر اپلیکیشن AVA را تهیه کنم. لطفاً هزینه و نحوه فعال‌سازی را اعلام کنید.\nبا تشکر';
+
+function openLicenseModal() {
+  const modal = document.getElementById('licenseModal');
+  if (!modal) return;
+  const body = document.getElementById('licenseBody');
+  const days = trialDaysLeft();
+  const hours = trialHoursLeft();
+  let html = '';
+
+  if (licenseState.status === 'trial') {
+    html = `<p><strong>${t('licenseTrial')}</strong> — ${days ?? '—'} ${t('licenseDaysLeft')}`;
+    if (hours != null) html += ` (${hours} ${t('licenseHoursLeft') || 'ساعت'})`;
+    html += `</p>`;
+    if (isFinalDayWarning()) {
+      html += `<div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--out-soft);border:1px solid rgba(196,112,90,.35);color:var(--out-deep);font-size:13px;line-height:1.75">
+        <p style="margin-bottom:8px">مهلت استفاده رایگان شما رو به پایان است. برای ادامه استفاده از تمام امکانات AVA، جهت خرید اشتراک مادام‌العمر با پشتیبانی تماس بگیرید.</p>
+        <p style="margin:4px 0">Telegram: <a href="https://t.me/we135" target="_blank" rel="noopener" style="color:var(--primary)">@we135</a></p>
+        <p style="margin:4px 0">Phone: <a href="tel:+989142107136" style="color:var(--primary)">09142107136</a></p>
+        <p style="margin:4px 0">WhatsApp: <a href="https://wa.me/989142107136" target="_blank" rel="noopener" style="color:var(--primary)">+989142107136</a></p>
+        <button type="button" id="copySupportMsgBtn" class="chip" style="margin-top:10px;padding:8px 14px;background:var(--primary);color:#fff;border-color:var(--primary)">${t('copyPurchaseMsg') || 'کپی پیام خرید'}</button>
+      </div>`;
+    }
+  } else if (licenseState.status === 'active') {
+    html = `<p><strong>${t('licenseActive')}</strong></p>`;
+    if (licenseState.activatedAt) {
+      try {
+        html += `<p style="font-size:12px;color:var(--muted);margin-top:6px">${t('activatedOn') || 'فعال‌شده'}: ${toJalaliStr(new Date(licenseState.activatedAt).toISOString().slice(0,10))}</p>`;
+      } catch (_) {}
+    }
+  } else {
+    html = `<p><strong>${t('licenseExpired')}</strong></p>
+      <p>${t('licenseNeedPin')}</p>
+      <div style="margin-top:10px;padding:12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--line);font-size:13px;line-height:1.75">
+        <p style="margin-bottom:8px">مهلت استفاده رایگان شما رو به پایان است. برای ادامه استفاده از تمام امکانات AVA، جهت خرید اشتراک مادام‌العمر با پشتیبانی تماس بگیرید.</p>
+        <p style="margin:4px 0">Telegram: <a href="https://t.me/we135" target="_blank" rel="noopener" style="color:var(--primary)">@we135</a> · https://t.me/we135</p>
+        <p style="margin:4px 0">Phone: <a href="tel:+989142107136" style="color:var(--primary)">09142107136</a></p>
+        <p style="margin:4px 0">WhatsApp: <a href="https://wa.me/989142107136" target="_blank" rel="noopener" style="color:var(--primary)">+989142107136</a></p>
+        <button type="button" id="copySupportMsgBtn" class="chip" style="margin-top:10px;padding:8px 14px;background:var(--primary);color:#fff;border-color:var(--primary)">${t('copyPurchaseMsg') || 'کپی پیام خرید'}</button>
+      </div>`;
+  }
+
+  body.innerHTML = html;
+  document.getElementById('licenseMsg').textContent = '';
+  const pinField = document.getElementById('licensePinField');
+  const actBtn = document.getElementById('licenseActivateBtn');
+  if (licenseState.status === 'active') {
+    if (pinField) pinField.style.display = 'none';
+    if (actBtn) actBtn.style.display = 'none';
+  } else {
+    if (pinField) pinField.style.display = '';
+    if (actBtn) actBtn.style.display = '';
+  }
+  modal.classList.add('open');
+
+  const copyBtn = document.getElementById('copySupportMsgBtn');
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(SUPPORT_COPY_MSG);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = SUPPORT_COPY_MSG;
+          ta.style.cssText = 'position:fixed;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(t('msgCopied') || 'پیام کپی شد');
+      } catch (_) {
+        prompt(currentLang === 'en' ? 'Copy this message:' : 'این پیام را کپی کنید:', SUPPORT_COPY_MSG);
+      }
+    };
+  }
+}
+
+function closeLicenseModal() {
+  document.getElementById('licenseModal')?.classList.remove('open');
+}
+
+function maybeShowTrialWarning() {
+  if (!isFinalDayWarning()) return;
+  if (sessionStorage.getItem('ava_trial_warned')) return;
+  sessionStorage.setItem('ava_trial_warned', '1');
+  setTimeout(() => openLicenseModal(), 1200);
+}
+
+let lastBackupAt = localStorage.getItem(LAST_BACKUP_KEY) || null;
+let _confirmResolver = null;
+
+function appConfirm(message, title, dangerous = true) {
+  return new Promise(resolve => {
+    _confirmResolver = resolve;
+    document.getElementById('confirmTitle').textContent = title || t('confirm');
+    document.getElementById('confirmMsg').textContent = message;
+    document.getElementById('confirmCancel').textContent = t('cancel');
+    document.getElementById('confirmOk').textContent = t('confirm');
+    document.getElementById('confirmOk').className = 'ok' + (dangerous ? '' : ' safe');
+    document.getElementById('confirmModal').classList.add('open');
+  });
+}
+function closeConfirm(result) {
+  document.getElementById('confirmModal').classList.remove('open');
+  if (_confirmResolver) { _confirmResolver(result); _confirmResolver = null; }
+}
+
+/* ═══════ i18n ═══════ */
+const I18N = {
+fa: {
+  tagline:'رفیق مالی همیشگی‌ات', enterBtn:'بزن بریم داخل',
+  totalBalance:'موجودی کل', income:'دریافت‌ها', expense:'پرداخت‌ها',
+  all:'همه', incomeOne:'دریافت', expenseOne:'پرداخت',
+  searchPlaceholder:'جستجو در عنوان، شخص یا توضیحات…',
+  persons:'اشخاص', newPerson:'+ شخص جدید', today:'امروز',
+  settings:'تنظیمات', language:'زبان', languageDesc:'فارسی، English، کوردی',
+  funds:'صندوق‌ها و حساب‌ها', fundsDesc:'مدیریت صندوق‌های مالی',
+  reports:'گزارش‌گیری', reportsDesc:'روزانه، هفتگی، ماهانه و شخصی',
+  theme:'تم ظاهر', themeDesc:'روز، شب یا خودکار', themeLight:'روز', themeDark:'شب', themeAuto:'خودکار',
+  notifications:'اعلان‌ها و صدا', notificationsDesc:'تنظیم صداهای برنامه',
+  help:'راهنمای استفاده', helpDesc:'چطور با آوا کار کنیم؟',
+  aboutApp:'درباره آوا', aboutAppDesc:'آشنایی کوتاه با اپ',
+  aboutUs:'درباره ما', aboutUsDesc:'سازنده و راه‌های ارتباطی',
+  backup:'پشتیبان و بازیابی', backupDesc:'JSON و CSV',
+  clearAll:'پاک کردن همه داده‌ها', clearAllDesc:'حذف کامل اطلاعات',
+  navHome:'خانه', navPersons:'اشخاص', navCalendar:'تقویم', navSettings:'تنظیمات',
+  emptyTx:'حساب‌وکتابت هنوز شروع نشده', emptyTxHint:'روی + بزن و اولین تراکنش رو ثبت کن',
+  emptyPersons:'هنوز کسی اضافه نشده', emptyPersonsHint:'با دکمه «شخص جدید» شروع کن',
+  emptyDay:'تراکنشی در این روز نیست', emptyPeriod:'تراکنشی در این بازه نیست',
+  addTx:'ثبت تراکنش', editTx:'ویرایش تراکنش', saveTx:'ذخیره تراکنش',
+  amount:'مبلغ (تومان)', title:'عنوان', person:'شخص', noPerson:'— بدون شخص —',
+  method:'روش پرداخت / دریافت', fund:'صندوق / حساب', note:'توضیحات (اختیاری)', date:'تاریخ (شمسی)',
+  titlePlaceholder:'مثلاً: حقوق، خرید، قرض', notePlaceholder:'یادداشت کوتاه…',
+  methodCard:'کارت به کارت', methodBank:'همراه بانک', methodCash:'نقدی', methodCheck:'چکی', methodOther:'سایر',
+  newPersonTitle:'شخص جدید', editPersonTitle:'ویرایش شخص', personName:'نام شخص', personNote:'توضیح (اختیاری)',
+  personNamePh:'مثلاً: آقای احمدی', personNotePh:'شماره تماس یا یادداشت', save:'ذخیره',
+  edit:'ویرایش', delete:'حذف', deletePerson:'حذف شخص', shareFactor:'ارسال فاکتور / گزارش',
+  fundsTitle:'صندوق‌ها و حساب‌ها', newFund:'نام صندوق جدید', newFundPh:'مثلاً: صندوق مهر، حساب ملت', addFund:'افزودن صندوق',
+  reportsTitle:'گزارش‌گیری', periodToday:'امروز', periodWeek:'هفتگی', periodMonth:'ماهانه', periodAll:'کلی', periodCustom:'بازه دلخواه',
+  fromDate:'از تاریخ (شمسی)', toDate:'تا تاریخ (شمسی)', applyRange:'اعمال بازه', exportPdf:'خروجی PDF گزارش',
+  summary:'خلاصه', byFund:'به تفکیک صندوق', txList:'لیست تراکنش‌ها', txCount:'تعداد تراکنش', balance:'مانده',
+  overall:'کلی', thisWeek:'این هفته', thisMonth:'این ماه', thisYear:'امسال',
+  soundIn:'صدای موفقیت دریافت', soundOut:'صدای موفقیت پرداخت', soundFail:'صدای خطا',
+  backupTitle:'پشتیبان و خروجی', saveBackup:'ذخیره فایل پشتیبان (JSON)', restoreBackup:'بازیابی از فایل پشتیبان',
+  exportCsv:'خروجی CSV', saveImage:'ذخیره تصویر از دفترچه',
+  txSavedIn:'دریافت با موفقیت ثبت شد', txSavedOut:'پرداخت با موفقیت ثبت شد', txEdited:'تراکنش ویرایش شد', txDeleted:'حذف شد',
+  invalidAmount:'مبلغ معتبر وارد کن', needTitle:'عنوان رو بنویس', needFund:'صندوق رو انتخاب کن',
+  personAdded:'شخص اضافه شد', personEdited:'شخص ویرایش شد', personDeleted:'شخص و سوابقش حذف شد',
+  fundAdded:'صندوق اضافه شد', fundDeleted:'صندوق حذف شد', needFundName:'نام صندوق رو بنویس', minOneFund:'حداقل یک صندوق باید باشه',
+  backupDone:'پشتیبان دانلود شد', restoreDone:'بازیابی موفق بود', invalidFile:'فایل معتبر نیست', csvDone:'CSV دانلود شد',
+  imageDone:'تصویر ذخیره شد', pdfDone:'PDF آماده شد', pdfError:'خطا در ساخت PDF', rangeApplied:'بازه اعمال شد',
+  phoneCopied:'شماره تماس کپی شد', reportCopied:'گزارش کپی شد', cleared:'همه چیز پاک شد',
+  confirmDeleteTx:'این تراکنش حذف بشه؟', confirmDeletePerson:'با حذف شخص، همه تراکنش‌های مربوط به او هم حذف می‌شود. مطمئنی؟',
+  confirmDeleteFund:'صندوق حذف بشه؟ تراکنش‌هایش به صندوق اول منتقل می‌شوند.',
+  confirmRestore:'داده‌های فعلی جایگزین می‌شوند. ادامه؟', confirmClear:'همه داده‌ها پاک بشه؟ این عمل برگشت‌ناپذیره!',
+  defaultFund:'صندوق اصلی', currency:'تومان', transactions:'تراکنش',
+  week:'هفتگی', month:'ماهانه', year:'سالانه',
+  todaySummary:'خلاصه امروز', noTxToday:'امروز هنوز تراکنشی نیست',
+  lastBackup:'آخرین پشتیبان', neverBackup:'هنوز پشتیبان نگرفته‌اید',
+  backupNow:'همین حالا', backupReminder:'بیش از ۷ روز از آخرین پشتیبان گذشته — برای حفظ اطلاعات حتماً پشتیبان بگیرید',
+  cancel:'انصراف', confirm:'تأیید',
+  deletePersonKeep:'شخص حذف می‌شود اما تراکنش‌هایش در دفترچه می‌مانند.',
+  dupWarn:'تراکنش مشابهی همین الان ثبت شده. باز هم ذخیره شود؟',
+  trashEmpty:'سطل بازیابی خالی است', undoHint:'حذف‌شده‌ها تا ۳۰ روز قابل بازیابی‌اند',
+  trashBin:'سطل بازیابی', restoreItem:'بازیابی', emptyTrash:'خالی کردن سطل', restored:'بازیابی شد',
+  emptyTrashConfirm:'همه موارد سطل برای همیشه حذف شوند؟', personLabel:'شخص', txLabel:'تراکنش',
+  licenseTitle:'وضعیت لایسنس', licensePinLabel:'کد فعال‌سازی (PIN)', licenseActivate:'فعال‌سازی',
+  licenseReadonly:'ادامه فقط مشاهده و پشتیبان', licenseTrial:'دوره آزمایشی', licenseDaysLeft:'روز باقی‌مانده',
+  licenseExpired:'دوره آزمایشی تمام شده', licenseActive:'لایسنس فعال', licenseNeedPin:'برای ادامه ثبت تراکنش، PIN را وارد کنید',
+  licenseInvalid:'PIN نامعتبر است', 
+  
+  licenseOk:'فعال‌سازی موفق بود', licenseStatus:'وضعیت لایسنس', licenseHoursLeft:'ساعت باقی‌مانده', copyPurchaseMsg:'کپی پیام خرید', msgCopied:'پیام کپی شد', activatedOn:'فعال‌شده در', invalidDate:'تاریخ نامعتبر است', needHttps:'رمزنگاری مرورگر در دسترس نیست. از HTTPS یا فایل محلی (file://) استفاده کنید.', exportOfflineError:'برای خروجی PDF/تصویر به اینترنت نیاز است', storageError:'ذخیره محلی در دسترس نیست. بعضی امکانات ممکن است کار نکنند.',
+},
+
+en: {
+  tagline:'Your everyday finance companion', enterBtn:'Get started',
+  totalBalance:'Total Balance', income:'Income', expense:'Expenses',
+  all:'All', incomeOne:'Income', expenseOne:'Expense',
+  searchPlaceholder:'Search title, person or notes…',
+  persons:'People', newPerson:'+ New person', today:'Today',
+  settings:'Settings', language:'Language', languageDesc:'Persian, English, Kurdish',
+  funds:'Funds & Accounts', fundsDesc:'Manage your financial funds',
+  reports:'Reports', reportsDesc:'Daily, weekly, monthly and personal',
+  theme:'Appearance', themeDesc:'Light, dark or auto', themeLight:'Light', themeDark:'Dark', themeAuto:'Auto',
+  notifications:'Sounds & Alerts', notificationsDesc:'App sound settings',
+  help:'Help Guide', helpDesc:'How to use Ava',
+  aboutApp:'About Ava', aboutAppDesc:'A short intro to the app',
+  aboutUs:'About Us', aboutUsDesc:'Creator and contact',
+  backup:'Backup & Restore', backupDesc:'JSON and CSV',
+  clearAll:'Clear all data', clearAllDesc:'Permanently delete everything',
+  navHome:'Home', navPersons:'People', navCalendar:'Calendar', navSettings:'Settings',
+  emptyTx:'No transactions yet', emptyTxHint:'Tap + to add your first entry',
+  emptyPersons:'No people added yet', emptyPersonsHint:'Start with “New person”',
+  emptyDay:'No transactions on this day', emptyPeriod:'No transactions in this period',
+  addTx:'New Transaction', editTx:'Edit Transaction', saveTx:'Save Transaction',
+  amount:'Amount (Toman)', title:'Title', person:'Person', noPerson:'— No person —',
+  method:'Payment method', fund:'Fund / Account', note:'Notes (optional)', date:'Date (Jalali)',
+  titlePlaceholder:'e.g. Salary, groceries, loan', notePlaceholder:'Short note…',
+  methodCard:'Card transfer', methodBank:'Mobile banking', methodCash:'Cash', methodCheck:'Check', methodOther:'Other',
+  newPersonTitle:'New Person', editPersonTitle:'Edit Person', personName:'Name', personNote:'Note (optional)',
+  personNamePh:'e.g. Mr. Ahmadi', personNotePh:'Phone or note', save:'Save',
+  edit:'Edit', delete:'Delete', deletePerson:'Delete person', shareFactor:'Share invoice / report',
+  fundsTitle:'Funds & Accounts', newFund:'New fund name', newFundPh:'e.g. Main cash, Mellat account', addFund:'Add fund',
+  reportsTitle:'Reports', periodToday:'Today', periodWeek:'Weekly', periodMonth:'Monthly', periodAll:'All time', periodCustom:'Custom range',
+  fromDate:'From (Jalali)', toDate:'To (Jalali)', applyRange:'Apply range', exportPdf:'Export PDF',
+  summary:'Summary', byFund:'By fund', txList:'Transactions', txCount:'Count', balance:'Balance',
+  overall:'All time', thisWeek:'This week', thisMonth:'This month', thisYear:'This year',
+  soundIn:'Income success sound', soundOut:'Expense success sound', soundFail:'Error sound',
+  backupTitle:'Backup & Export', saveBackup:'Save backup (JSON)', restoreBackup:'Restore from backup',
+  exportCsv:'Export CSV', saveImage:'Save screenshot',
+  txSavedIn:'Income saved successfully', txSavedOut:'Expense saved successfully', txEdited:'Transaction updated', txDeleted:'Deleted',
+  invalidAmount:'Enter a valid amount', needTitle:'Enter a title', needFund:'Select a fund',
+  personAdded:'Person added', personEdited:'Person updated', personDeleted:'Person and records deleted',
+  fundAdded:'Fund added', fundDeleted:'Fund deleted', needFundName:'Enter fund name', minOneFund:'At least one fund is required',
+  backupDone:'Backup downloaded', restoreDone:'Restore successful', invalidFile:'Invalid file', csvDone:'CSV downloaded',
+  imageDone:'Image saved', pdfDone:'PDF ready', pdfError:'PDF error', rangeApplied:'Range applied',
+  phoneCopied:'Phone number copied', reportCopied:'Report copied', cleared:'All data cleared',
+  confirmDeleteTx:'Delete this transaction?', confirmDeletePerson:'Deleting this person will also delete their transactions. Continue?',
+  confirmDeleteFund:'Delete this fund? Its transactions will move to the first fund.',
+  confirmRestore:'Current data will be replaced. Continue?', confirmClear:'Delete all data permanently?',
+  defaultFund:'Main fund', currency:'Toman', transactions:'transactions',
+  week:'Weekly', month:'Monthly', year:'Yearly',
+  todaySummary:"Today's summary", noTxToday:'No transactions today yet',
+  lastBackup:'Last backup', neverBackup:'No backup yet',
+  backupNow:'Backup now', backupReminder:'More than 7 days since last backup — please back up your data',
+  cancel:'Cancel', confirm:'Confirm',
+  deletePersonKeep:'The person will be removed, but their transactions stay in the ledger.',
+  dupWarn:'A similar transaction was just saved. Save again?',
+  trashEmpty:'Recovery bin is empty', undoHint:'Deleted items can be recovered for 30 days',
+  trashBin:'Recovery bin', restoreItem:'Restore', emptyTrash:'Empty bin', restored:'Restored',
+  emptyTrashConfirm:'Permanently delete everything in the bin?', personLabel:'Person', txLabel:'Transaction',
+  licenseTitle:'License Status', licensePinLabel:'Activation PIN', licenseActivate:'Activate',
+  licenseReadonly:'Continue read-only + backup', licenseTrial:'Trial period', licenseDaysLeft:'days left',
+  licenseExpired:'Trial has ended', licenseActive:'License active', licenseNeedPin:'Enter your PIN to continue adding transactions',
+  licenseInvalid:'Invalid PIN', 
+  
+  licenseOk:'Activation successful', licenseStatus:'License status', licenseHoursLeft:'hours left', copyPurchaseMsg:'Copy purchase message', msgCopied:'Message copied', activatedOn:'Activated on', invalidDate:'Invalid date', needHttps:'Web Crypto unavailable. Open via HTTPS or local file.', exportOfflineError:'PDF/image export needs network once to load libraries', storageError:'Local storage unavailable. Some features may not work.',
+},
+
+ckb: {
+  tagline:'هاوڕێی دارایی هەمیشەیی تۆ', enterBtn:'با برۆینە ژوورەوە',
+  totalBalance:'کۆی ماوە', income:'داهاتەکان', expense:'خەرجییەکان',
+  all:'هەموو', incomeOne:'داهات', expenseOne:'خەرجی',
+  searchPlaceholder:'گەڕان لە ناونیشان، کەس یان تێبینی…',
+  persons:'کەسەکان', newPerson:'+ کەسی نوێ', today:'ئەمڕۆ',
+  settings:'ڕێکخستنەکان', language:'زمان', languageDesc:'فارسی، English، کوردی',
+  funds:'سندوق و هەژمارەکان', fundsDesc:'بەڕێوەبردنی سندوقە داراییەکان',
+  reports:'ڕاپۆرت', reportsDesc:'ڕۆژانە، هەفتانە، مانگانە و کەسی',
+  theme:'ڕوکار', themeDesc:'ڕۆژ، شەو یان خۆکار', themeLight:'ڕۆژ', themeDark:'شەو', themeAuto:'خۆکار',
+  notifications:'ئاگاداری و دەنگ', notificationsDesc:'ڕێکخستنی دەنگەکانی بەرنامە',
+  help:'ڕێنمایی بەکارهێنان', helpDesc:'چۆن لەگەڵ ئاوا کار بکەین؟',
+  aboutApp:'دەربارەی ئاوا', aboutAppDesc:'ناساندنی کورت بۆ ئەپ',
+  aboutUs:'دەربارەی ئێمە', aboutUsDesc:'دروستکەر و پەیوەندی',
+  backup:'پشتیوانی و گەڕاندنەوە', backupDesc:'JSON و CSV',
+  clearAll:'سڕینەوەی هەموو داتاکان', clearAllDesc:'سڕینەوەی تەواوی زانیارییەکان',
+  navHome:'ماڵەوە', navPersons:'کەسەکان', navCalendar:'ڕۆژژمێر', navSettings:'ڕێکخستن',
+  emptyTx:'هێشتا مامەڵەیەک تۆمار نەکراوە', emptyTxHint:'لەسەر + دابگرە و یەکەم مامەڵە تۆمار بکە',
+  emptyPersons:'هێشتا کەس زیاد نەکراوە', emptyPersonsHint:'بە دوگمەی «کەسی نوێ» دەست پێبکە',
+  emptyDay:'مامەڵەیەک لەم ڕۆژەدا نییە', emptyPeriod:'مامەڵەیەک لەم ماوەیەدا نییە',
+  addTx:'تۆماری مامەڵە', editTx:'دەستکاری مامەڵە', saveTx:'پاشەکەوتکردنی مامەڵە',
+  amount:'بڕ (تومان)', title:'ناونیشان', person:'کەس', noPerson:'— بەبێ کەس —',
+  method:'شێوازی پارەدان / وەرگرتن', fund:'سندوق / هەژمار', note:'تێبینی (ئیختیاری)', date:'بەروار (کۆچی)',
+  titlePlaceholder:'بۆ نموونە: مووچە، کڕین، قەرز', notePlaceholder:'تێبینی کورت…',
+  methodCard:'کارت بۆ کارت', methodBank:'بانکی مۆبایل', methodCash:'کاش', methodCheck:'چەک', methodOther:'هیتر',
+  newPersonTitle:'کەسی نوێ', editPersonTitle:'دەستکاری کەس', personName:'ناوی کەس', personNote:'تێبینی (ئیختیاری)',
+  personNamePh:'بۆ نموونە: کاک ئەحمەدی', personNotePh:'ژمارەی پەیوەندی یان تێبینی', save:'پاشەکەوت',
+  edit:'دەستکاری', delete:'سڕینەوە', deletePerson:'سڕینەوەی کەس', shareFactor:'ناردنی فاکتور / ڕاپۆرت',
+  fundsTitle:'سندوق و هەژمارەکان', newFund:'ناوی سندوقی نوێ', newFundPh:'بۆ نموونە: سندوقی سەرەکی', addFund:'زیادکردنی سندوق',
+  reportsTitle:'ڕاپۆرت', periodToday:'ئەمڕۆ', periodWeek:'هەفتانە', periodMonth:'مانگانە', periodAll:'گشتی', periodCustom:'ماوەی دڵخواز',
+  fromDate:'لە بەروار (کۆچی)', toDate:'تا بەروار (کۆچی)', applyRange:'جێبەجێکردنی ماوە', exportPdf:'دەرهێنانی PDF',
+  summary:'کورتە', byFund:'بەپێی سندوق', txList:'لیستی مامەڵەکان', txCount:'ژمارەی مامەڵە', balance:'ماوە',
+  overall:'گشتی', thisWeek:'ئەم هەفتەیە', thisMonth:'ئەم مانگە', thisYear:'ئەمساڵ',
+  soundIn:'دەنگی سەرکەوتنی داهات', soundOut:'دەنگی سەرکەوتنی خەرجی', soundFail:'دەنگی هەڵە',
+  backupTitle:'پشتیوانی و دەرهێنان', saveBackup:'پاشەکەوتی پشتیوانی (JSON)', restoreBackup:'گەڕاندنەوە لە پشتیوانی',
+  exportCsv:'دەرهێنانی CSV', saveImage:'پاشەکەوتی وێنە',
+  txSavedIn:'داهات بە سەرکەوتوویی تۆمار کرا', txSavedOut:'خەرجی بە سەرکەوتوویی تۆمار کرا', txEdited:'مامەڵە دەستکاری کرا', txDeleted:'سڕایەوە',
+  invalidAmount:'بڕێکی دروست بنووسە', needTitle:'ناونیشان بنووسە', needFund:'سندوق هەڵبژێرە',
+  personAdded:'کەس زیاد کرا', personEdited:'کەس دەستکاری کرا', personDeleted:'کەس و تۆمارەکانی سڕانەوە',
+  fundAdded:'سندوق زیاد کرا', fundDeleted:'سندوق سڕایەوە', needFundName:'ناوی سندوق بنووسە', minOneFund:'لانیکەم یەک سندوق پێویستە',
+  backupDone:'پشتیوانی داگیرا', restoreDone:'گەڕاندنەوە سەرکەوتوو بوو', invalidFile:'فایل نادروستە', csvDone:'CSV داگیرا',
+  imageDone:'وێنە پاشەکەوت کرا', pdfDone:'PDF ئامادەیە', pdfError:'هەڵە لە دروستکردنی PDF', rangeApplied:'ماوە جێبەجێ کرا',
+  phoneCopied:'ژمارە کۆپی کرا', reportCopied:'ڕاپۆرت کۆپی کرا', cleared:'هەموو شت سڕایەوە',
+  confirmDeleteTx:'ئەم مامەڵەیە بسڕدرێتەوە؟', confirmDeletePerson:'بە سڕینەوەی کەس، هەموو مامەڵەکانییش دەسڕدرێنەوە. دڵنیایت؟',
+  confirmDeleteFund:'سندوق بسڕدرێتەوە؟ مامەڵەکانی دەچنە سندوقی یەکەم.',
+  confirmRestore:'داتای ئێستا جێگۆڕکێ دەکرێت. بەردەوام بیت؟', confirmClear:'هەموو داتاکان بە یەکجاری بسڕدرێنەوە؟',
+  defaultFund:'سندوقی سەرەکی', currency:'تومان', transactions:'مامەڵە',
+  week:'هەفتانە', month:'مانگانە', year:'ساڵانە',
+  todaySummary:'کورتەی ئەمڕۆ', noTxToday:'ئەمڕۆ هێشتا مامەڵە نییە',
+  lastBackup:'دوایین پشتیوانی', neverBackup:'هێشتا پشتیوانی نەگیراوە',
+  backupNow:'ئێستا', backupReminder:'زیاتر لە ٧ ڕۆژ بەسەر دوایین پشتیوانیدا تێپەڕیوە — تکایە پشتیوانی بگرە',
+  cancel:'پاشگەزبوونەوە', confirm:'پشتڕاستکردنەوە',
+  deletePersonKeep:'کەس دەسڕدرێتەوە بەڵام مامەڵەکانی لە دفترەکەدا دەمێننەوە.',
+  dupWarn:'مامەڵەیەکی هاوشێوە تازە تۆمار کرا. دیسان پاشەکەوت بکرێت؟',
+  trashEmpty:'سەبەتەی گەڕاندنەوە بەتاڵە', undoHint:'سڕاوەکان تا ٣٠ ڕۆژ دەگەڕێنرێنەوە',
+  trashBin:'سەبەتەی گەڕاندنەوە', restoreItem:'گەڕاندنەوە', emptyTrash:'بەتاڵکردنەوەی سەبەتە', restored:'گەڕێنرایەوە',
+  emptyTrashConfirm:'هەموو شتەکانی سەبەتە بۆ هەمیشە بسڕدرێنەوە؟', personLabel:'کەس', txLabel:'مامەڵە',
+  licenseTitle:'دۆخی مۆڵەت', licensePinLabel:'کۆدی چالاککردن (PIN)', licenseActivate:'چالاککردن',
+  licenseReadonly:'بەردەوامبوون تەنها بینین و پشتیوانی', licenseTrial:'ماوەی تاقیکردنەوە', licenseDaysLeft:'ڕۆژی ماوە',
+  licenseExpired:'ماوەی تاقیکردنەوە تەواو بوو', licenseActive:'مۆڵەت چالاکە', licenseNeedPin:'بۆ تۆماری مامەڵە PIN بنووسە',
+  licenseInvalid:'PIN نادروستە', 
+  
+  licenseOk:'چالاککردن سەرکەوتوو بوو', licenseStatus:'دۆخی مۆڵەت', licenseHoursLeft:'کاتژمێری ماوە', copyPurchaseMsg:'کۆپی نامەی کڕین', msgCopied:'نامە کۆپی کرا', activatedOn:'چالاککراوە لە', invalidDate:'بەروار نادروستە', needHttps:'Web Crypto بەردەست نییە', exportOfflineError:'بۆ PDF پێویست بە تۆڕە', storageError:'کۆگای ناوخۆیی بەردەست نییە',
+
+}
+};
+
+let currentLang = localStorage.getItem(LANG_KEY) || 'fa';
+
+/* Localized long-form content for About / Help / License intro */
+const PAGE_CONTENT = {
+fa: {
+  aboutHtml: `
+    <p><strong>آوا</strong> یک دفترچه مالی شخصی است که برای ثبت ساده، خصوصی و قابل‌اعتمادِ دخل‌وخرج روزمره طراحی شده است.</p>
+    <p>هدف ساخت آوا این بود که بدون نیاز به ثبت‌نام، سرور یا تنظیمات پیچیده، بتوانید دریافت‌ها و پرداخت‌هایتان را سریع ثبت کنید. همه داده‌ها فقط روی خودِ دستگاه شما باقی می‌ماند.</p>
+    <p><strong>هدف اصلی:</strong> ببینید چه پولی وارد شده، چه پولی خارج شده و در مجموع چقدر مانده دارید — بر اساس اشخاص، صندوق‌ها و بازه‌های زمانی.</p>
+    <p>با آوا می‌توانید تراکنش ثبت کنید، آن را به شخص و صندوق وصل کنید، تقویم شمسی را مرور کنید، گزارش دوره‌ای بگیرید، موارد حذف‌شده را از سطل بازیابی برگردانید و پشتیبان خروجی بگیرید (JSON، CSV یا تصویر). موجودی کل در صفحه خانه همیشه در یک نگاه مشخص است.</p>
+    <p style="margin-top:12px;font-weight:600;color:var(--primary)">ساده، سریع و خصوصی — مناسب استفاده روزمره.</p>
+  `,
+  helpHtml: `
+    <p>به آوا خوش آمدید. این راهنما همه بخش‌های اصلی را گام‌به‌گام توضیح می‌دهد.</p>
+    <h4>خانه — موجودی و تراکنش‌ها</h4>
+    <p>در تب خانه، موجودی کل، مجموع دریافت‌ها و پرداخت‌ها را می‌بینید. با فیلترها (همه، دریافت، پرداخت) و جستجو می‌توانید روی عنوان، شخص یا توضیحات فیلتر کنید. برای ثبت تراکنش جدید روی دکمه + بزنید.</p>
+    <h4>ثبت یا ویرایش تراکنش</h4>
+    <p>نوع دریافت یا پرداخت را انتخاب کنید، مبلغ را وارد کنید (ارقام فارسی یا انگلیسی)، عنوان بنویسید، در صورت نیاز شخص، روش پرداخت و صندوق را مشخص کنید، یادداشت کوتاه و تاریخ شمسی را وارد کنید و ذخیره را بزنید. برای ویرایش روی تراکنش در لیست بزنید (یا با کشیدن انگشت گزینه ویرایش را باز کنید). برای حذف، انگشت را بکشید و حذف را انتخاب کنید.</p>
+    <h4>اشخاص</h4>
+    <p>از تب اشخاص، افراد مرتبط با تراکنش‌ها را اضافه کنید. با لمس هر شخص، جمع دریافت و پرداخت و تاریخچه او را در بازه‌های مختلف ببینید، گزارش ساده بفرستید یا شخص را ویرایش/حذف کنید. حذف شخص، تراکنش‌های قبلی را از دفترچه پاک نمی‌کند.</p>
+    <h4>صندوق‌ها و حساب‌ها</h4>
+    <p>از تنظیمات ← صندوق‌ها و حساب‌ها، صندوق‌های خود (مثلاً نقد یا حساب بانکی) را بسازید و هر تراکنش را به یک صندوق نسبت دهید. حداقل یک صندوق باید باقی بماند.</p>
+    <h4>تقویم</h4>
+    <p>تب تقویم ماه شمسی را همراه با شماره روز میلادی نشان می‌دهد. بین ماه‌ها جابه‌جا شوید، به امروز بروید و با انتخاب هر روز، تراکنش‌های همان روز را ببینید.</p>
+    <h4>گزارش‌گیری</h4>
+    <p>از دکمه گزارش در خانه یا تنظیمات ← گزارش‌گیری، خلاصه امروز، هفته، ماه یا بازه دلخواه را ببینید. می‌توانید جمع را بر اساس صندوق هم مرور کنید و در صورت دسترسی شبکه، خروجی PDF بگیرید.</p>
+    <h4>جستجو، تم، زبان و صدا</h4>
+    <p>جستجو از صفحه خانه در دسترس است. در تنظیمات می‌توانید زبان (فارسی، انگلیسی، کوردی)، تم روشن/تیره/خودکار و صداهای تراکنش را تنظیم کنید.</p>
+    <h4>سطل بازیابی</h4>
+    <p>تراکنش‌ها و اشخاص حذف‌شده به سطل بازیابی می‌روند (تنظیمات ← سطل بازیابی). می‌توانید موردی را برگردانید یا سطل را خالی کنید. موارد قدیمی‌تر از حدود ۳۰ روز به‌صورت خودکار پاک می‌شوند.</p>
+    <h4>پشتیبان و بازیابی</h4>
+    <p>از تنظیمات ← پشتیبان می‌توانید فایل JSON (در صورت تمایل با رمز)، بازیابی از JSON، خروجی CSV و تصویر PNG بگیرید. پشتیبان‌گیری منظم توصیه می‌شود. بازیابی حتی پس از پایان دوره آزمایشی ممکن است تا داده از دست نرود.</p>
+    <h4>استفاده آفلاین</h4>
+    <p>آوا داده‌ها را روی دستگاه نگه می‌دارد و ثبت تراکنش بدون اینترنت کار می‌کند. خروجی PDF و تصویر ممکن است برای بار اول به اینترنت نیاز داشته باشد.</p>
+    <h4>لایسنس</h4>
+    <p>نصب‌های جدید دوره آزمایشی رایگان دارند. پس از پایان، برای ادامه ثبت اطلاعات باید PIN فعال‌سازی را از پشتیبانی بگیرید. جزئیات در «وضعیت لایسنس» در تنظیمات است.</p>
+    <p style="margin-top:16px;color:var(--primary);font-weight:600">نکته: قبل از پاک‌کردن داده یا تعویض دستگاه، پشتیبان بگیرید.</p>
+  `,
+  licenseIntroHtml: `
+    <p><strong>وضعیت لایسنس</strong> نشان می‌دهد نسخه شما در دوره آزمایشی است یا برای همیشه فعال شده است.</p>
+    <p>هر نصب جدید شامل <strong>۷ روز آزمایشی رایگان</strong> با همه امکانات است. پس از پایان دوره، مشاهده و پشتیبان‌گیری همچنان ممکن است؛ برای ثبت یا تغییر داده مالی باید فعال‌سازی انجام شود.</p>
+    <p>برای فعال‌سازی مادام‌العمر روی همین دستگاه، با پشتیبانی تماس بگیرید، PIN را دریافت کنید، در کادر زیر وارد کنید و تأیید کنید. پس از فعال‌سازی، با راه‌اندازی مجدد مرورگر هم فعال می‌ماند و برای استفاده روزمره به اینترنت نیاز ندارد.</p>
+  `
+},
+en: {
+  aboutHtml: `
+    <p><strong>AVA</strong> is a personal finance notebook designed to make everyday money tracking simple, private, and reliable.</p>
+    <p>It was created so you can record income and expenses quickly, without accounts, cloud servers, or complicated setup. All of your data stays on your own device.</p>
+    <p><strong>Main purpose:</strong> help you see what comes in, what goes out, and what you have left — across people, funds, and time.</p>
+    <p>With AVA you can log transactions, link them to people and funds, review a Jalali calendar, build period reports, recover deleted items from the trash, and export backups (JSON, CSV, or image). A clear home balance keeps your overall position in view at a glance.</p>
+    <p style="margin-top:12px;font-weight:600;color:var(--primary)">Simple, fast, and private — built for real daily use.</p>
+  `,
+  helpHtml: `
+    <p>Welcome to AVA. This guide walks you through every main feature so you can manage your money with confidence.</p>
+    <h4>Home — balance and transactions</h4>
+    <p>The Home tab shows your total balance, total income, and total expenses. Use the filters (All, Income, Expense) and the search box to find entries by title, person, or notes. Tap the + button to add a new transaction.</p>
+    <h4>Add or edit a transaction</h4>
+    <p>Choose Income or Expense, enter the amount (Persian or English digits are fine), add a title, optionally pick a person, payment method, and fund/account, write a short note if needed, and set the Jalali date. Tap Save. To edit, tap a transaction in the list (or swipe and choose Edit). To delete, swipe and choose Delete.</p>
+    <h4>People</h4>
+    <p>Open the People tab to add contacts you transact with. Tap a person to see their totals and transaction history for different periods, share a simple report, or edit/delete the person. Deleting a person keeps their past transactions in your ledger.</p>
+    <h4>Funds and accounts</h4>
+    <p>In Settings → Funds &amp; Accounts, create funds (for example cash or a bank account). Assign each transaction to a fund so balances stay organized. You must keep at least one fund.</p>
+    <h4>Calendar</h4>
+    <p>The Calendar tab shows a Jalali month view with Gregorian day numbers. Move between months, jump to today, and tap a day to list that day’s transactions.</p>
+    <h4>Reports</h4>
+    <p>From Home (Reports chip) or Settings → Reports, view summaries for today, this week, this month, or a custom date range. You can break totals down by fund and export a PDF when online export libraries are available.</p>
+    <h4>Search, theme, language, and sounds</h4>
+    <p>Search from Home. In Settings you can switch language (Persian, English, Kurdish), choose light/dark/auto theme, and turn transaction sounds on or off.</p>
+    <h4>Trash and recovery</h4>
+    <p>Deleted transactions and people go to the recovery bin (Settings → Trash). You can restore an item or empty the bin. Items older than about 30 days are cleaned up automatically.</p>
+    <h4>Backup and restore</h4>
+    <p>Settings → Backup lets you export a JSON backup (optionally password-encrypted), restore from a JSON file, export CSV for spreadsheets, or save a PNG image of the home summary. Keep regular backups. Restore is available even if a trial has ended, so you can recover data safely.</p>
+    <h4>Offline use</h4>
+    <p>AVA stores everything on your device. Core tracking works offline. PDF and image export may need a network connection the first time to load optional libraries.</p>
+    <h4>License</h4>
+    <p>New installs include a free trial. After the trial, enter the activation PIN from support to unlock permanent use on that device. See License Status in Settings for details.</p>
+    <p style="margin-top:16px;color:var(--primary);font-weight:600">Tip: back up before clearing data or switching devices.</p>
+  `,
+  licenseIntroHtml: `
+    <p><strong>License status</strong> shows whether your copy of AVA is on a free trial or permanently activated.</p>
+    <p>Every new installation includes a <strong>7-day free trial</strong> with full features. When the trial ends, viewing and backup still work; adding or changing financial records requires activation.</p>
+    <p>To activate for life on this device, contact support, receive the activation PIN, enter it below, and confirm. Activation stays on this browser/device after restarts and does not need the internet once completed.</p>
+  `
+},
+ckb: {
+  aboutHtml: `
+    <p><strong>ئاوا</strong> دەفتەرێکی دارایی کەسییە کە بۆ تۆمارکردنی سادە، تایبەت و متمانەپێکراوی داهات و خەرجی ڕۆژانە دروست کراوە.</p>
+    <p>ئامانجی دروستکردنی ئاوا ئەوە بوو بتوانیت بەبێ هەژمار، سێرڤەر یان ڕێکخستنی ئاڵۆز، داهات و خەرجییەکانت خێرا تۆمار بکەیت. هەموو داتاکان تەنها لەسەر خودی ئامێرەکەت دەمێننەوە.</p>
+    <p><strong>ئامانجی سەرەکی:</strong> بزانیت چی هاتووەتە ژوورەوە، چی چووەتە دەرەوە و کۆی ماوەت چەندە — بەپێی کەسەکان، سندوقەکان و ماوەی کات.</p>
+    <p>لەگەڵ ئاوا دەتوانیت مامەڵە تۆمار بکەیت، پەیوەستیان بکەیت بە کەس و سندوق، ساڵنامەی کۆچی بپشکنیت، ڕاپۆرتی ماوەیی دروست بکەیت، شتە سڕاوەکان لە سەبەتەی گەڕانەوە بگەڕێنیتەوە و پشتیوانی هەناردە بکەیت (JSON، CSV یان وێنە). ماوەی گشتی لە پەڕەی سەرەکی بە یەک سەیر دیارە.</p>
+    <p style="margin-top:12px;font-weight:600;color:var(--primary)">سادە، خێرا و تایبەت — بۆ بەکارهێنانی ڕۆژانە.</p>
+  `,
+  helpHtml: `
+    <p>بەخێربێیت بۆ ئاوا. ئەم ڕێنماییە هەموو بەشە سەرەکییەکان هەنگاو بە هەنگاو ڕوون دەکاتەوە.</p>
+    <h4>سەرەکی — ماوە و مامەڵەکان</h4>
+    <p>لە تابیی سەرەکی، کۆی ماوە، کۆی داهات و خەرجی دەبینیت. بە فلتەرەکان (هەموو، داهات، خەرجی) و گەڕان دەتوانیت بە ناونیشان، کەس یان تێبینی بگەڕێیت. بۆ مامەڵەی نوێ دوگمەی + دابگرە.</p>
+    <h4>تۆمار یان دەستکاری مامەڵە</h4>
+    <p>جۆری داهات یان خەرجی هەڵبژێرە، بڕەکە بنووسە (ژمارەی فارسی یان ئینگلیزی)، ناونیشان دابنێ، ئەگەر پێویست بوو کەس، شێوازی پارەدان و سندوق دیاری بکە، تێبینی و بەرواری کۆچی بنووسە و پاشەکەوت بکە. بۆ دەستکاری لەسەر مامەڵەکە دەست بنێ (یان بە ڕاکێشان Edit). بۆ سڕینەوە، ڕایبکێشە و Delete هەڵبژێرە.</p>
+    <h4>کەسەکان</h4>
+    <p>لە تابیی کەسەکان، کەسانی پەیوەندیدار زیاد بکە. بە لێدانی هەر کەسێک، کۆی داهات و خەرجی و مێژووی مامەڵەکانی لە ماوە جیاوازدا ببینە، ڕاپۆرتێکی سادە بنێرە یان کەسەکە دەستکاری/سڕینەوە بکە. سڕینەوەی کەس مامەڵە کۆنەکان لە دەفتەرەکەدا دەهێڵێتەوە.</p>
+    <h4>سندوق و هەژمار</h4>
+    <p>لە ڕێکخستنەکان ← سندوق و هەژمارەکان، سندوقەکانت دروست بکە و هەر مامەڵەیەک بە سندوقێک ببەستە. لانیکەم یەک سندوق دەبێت بمێنێتەوە.</p>
+    <h4>ساڵنامە</h4>
+    <p>تابیی ساڵنامە مانگی کۆچی لەگەڵ ژمارەی ڕۆژی زایینی پیشان دەدات. لە نێوان مانگەکان بجوڵێ، بۆ ئەمڕۆ بڕۆ و بە هەڵبژاردنی ڕۆژێک مامەڵەکانی ئەو ڕۆژە ببینە.</p>
+    <h4>ڕاپۆرت</h4>
+    <p>لە سەرەکی یان ڕێکخستنەکان ← ڕاپۆرت، پوختەی ئەمڕۆ، هەفتە، مانگ یان ماوەی دڵخواز ببینە. دەتوانیت کۆیەکان بەپێی سندوقش بپشکنیت و PDF هەناردە بکەیت کاتێک تۆڕ بەردەست بێت.</p>
+    <h4>گەڕان، ڕوکار، زمان و دەنگ</h4>
+    <p>گەڕان لە سەرەکییەوە دەکرێت. لە ڕێکخستنەکان زمان (فارسی، ئینگلیزی، کوردی)، ڕوکاری ڕۆژ/شەو/خۆکار و دەنگەکانی مامەڵە ڕێکدەخەیت.</p>
+    <h4>سەبەتەی گەڕانەوە</h4>
+    <p>مامەڵە و کەسی سڕاوە دەچنە سەبەتە (ڕێکخستنەکان ← سەبەتە). دەتوانیت بیانهێنیتەوە یان سەبەتە بەتاڵ بکەیت. شتە کۆنەکانی زیاتر لە ٣٠ ڕۆژ خۆکارانە دەسڕدرێنەوە.</p>
+    <h4>پشتیوانی و گەڕاندنەوە</h4>
+    <p>لە ڕێکخستنەکان ← پشتیوانی دەتوانیت JSON (ئەگەر بتەوێت بە وشەی نهێنی)، گەڕاندنەوە لە JSON، CSV و وێنەی PNG هەناردە بکەیت. پشتیوانی بەردەوام پێشنیار دەکرێت. گەڕاندنەوە تەنانەت دوای کۆتایی تاقیکردنەوەش کار دەکات.</p>
+    <h4>بەکارهێنانی ئۆفلاین</h4>
+    <p>ئاوا داتا لەسەر ئامێرەکەت هەڵدەگرێت و تۆماری مامەڵە بەبێ ئینتەرنێت کار دەکات. PDF و وێنە ڕەنگە بۆ یەکەمجار پێویستیان بە تۆڕ هەبێت.</p>
+    <h4>مۆڵەت</h4>
+    <p>دامەزراندنی نوێ ماوەی تاقیکردنەوەی خۆڕایی هەیە. دوای کۆتایی، بۆ بەردەوامبوون لە تۆمار PINی چالاککردن لە پشتگیری وەربگرە. وردەکاری لە «دۆخی مۆڵەت» لە ڕێکخستنەکانە.</p>
+    <p style="margin-top:16px;color:var(--primary);font-weight:600">ئامۆژگاری: پێش سڕینەوەی داتا یان گۆڕینی ئامێر پشتیوانی هەڵبگرە.</p>
+  `,
+  licenseIntroHtml: `
+    <p><strong>دۆخی مۆڵەت</strong> پیشان دەدات کە وەشانەکەت لە ماوەی تاقیکردنەوەدایە یان بۆ هەمیشە چالاک کراوە.</p>
+    <p>هەر دامەزراندنێکی نوێ <strong>٧ ڕۆژ تاقیکردنەوەی خۆڕایی</strong> لەگەڵ هەموو تایبەتمەندییەکان دەگرێتەوە. دوای کۆتایی، بینین و پشتیوانی بەردەوامە؛ بۆ تۆمار یان گۆڕینی داتای دارایی پێویستە چالاک بکرێت.</p>
+    <p>بۆ چالاککردنی مادام‌العمر لەسەر ئەم ئامێرە، پەیوەندی بە پشتگیری بکە، PIN وەربگرە، لە خوارەوە بینووسە و پشتڕاستی بکەرەوە. دوای چالاککردن، بە دووبارە کردنەوەی وێبگەڕیش دەمێنێتەوە و بۆ بەکارهێنانی ڕۆژانە پێویستی بە ئینتەرنێت نییە.</p>
+  `
+}
+};
+
+function renderPageContent() {
+  const pack = PAGE_CONTENT[currentLang] || PAGE_CONTENT.fa;
+  const helpBody = document.getElementById('helpModalBody');
+  const aboutBody = document.getElementById('aboutAppModalBody');
+  const licIntro = document.getElementById('licenseIntroBody');
+  if (helpBody) helpBody.innerHTML = pack.helpHtml;
+  if (aboutBody) aboutBody.innerHTML = pack.aboutHtml;
+  if (licIntro) licIntro.innerHTML = pack.licenseIntroHtml;
+}
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
+}
+function applyLanguage(lang) {
+  if (!I18N[lang]) lang = 'fa';
+  currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
+  const rtl = lang !== 'en';
+  document.documentElement.lang = lang === 'ckb' ? 'ckb' : lang;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (key && t(key)) el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (key) el.placeholder = t(key);
+  });
+  renderPageContent();
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  // dynamic form labels
+  const map = {
+    txModalTitle: editingId ? 'editTx' : 'addTx',
+    saveBtn: 'saveTx',
+  };
+  try {
+    const amountLabel = document.querySelector('label[for="amountInput"], .field label');
+  } catch(e) {}
+  // Update form field labels by order in tx modal
+  const txFields = document.querySelectorAll('#txModal .field label');
+  if (txFields[0]) txFields[0].textContent = t('amount');
+  if (txFields[1]) txFields[1].textContent = t('title');
+  if (txFields[2]) txFields[2].textContent = t('person');
+  if (txFields[3]) txFields[3].textContent = t('method');
+  if (txFields[4]) txFields[4].textContent = t('fund');
+  if (txFields[5]) txFields[5].textContent = t('note');
+  if (txFields[6]) txFields[6].textContent = t('date');
+  document.getElementById('titleInput').placeholder = t('titlePlaceholder');
+  document.getElementById('noteInput').placeholder = t('notePlaceholder');
+  const methods = document.getElementById('methodSelect');
+  if (methods) {
+    methods.options[0].text = t('methodCard');
+    methods.options[1].text = t('methodBank');
+    methods.options[2].text = t('methodCash');
+    methods.options[3].text = t('methodCheck');
+    methods.options[4].text = t('methodOther');
+  }
+  // report chips
+  const rChips = document.querySelectorAll('#reportPeriodChips .chip');
+  if (rChips[0]) rChips[0].textContent = t('periodToday');
+  if (rChips[1]) rChips[1].textContent = t('periodWeek');
+  if (rChips[2]) rChips[2].textContent = t('periodMonth');
+  if (rChips[3]) rChips[3].textContent = t('periodAll');
+  if (rChips[4]) rChips[4].textContent = t('periodCustom');
+  const pChips = document.querySelectorAll('#personPeriodChips .chip');
+  if (pChips[0]) pChips[0].textContent = t('overall');
+  if (pChips[1]) pChips[1].textContent = t('today');
+  if (pChips[2]) pChips[2].textContent = t('week');
+  if (pChips[3]) pChips[3].textContent = t('month');
+  if (pChips[4]) pChips[4].textContent = t('year');
+  // person modal labels
+  const pFields = document.querySelectorAll('#personModal .field label');
+  if (pFields[0]) pFields[0].textContent = t('personName');
+  if (pFields[1]) pFields[1].textContent = t('personNote');
+  document.getElementById('personNameInput').placeholder = t('personNamePh');
+  document.getElementById('personNoteInput').placeholder = t('personNotePh');
+  document.getElementById('savePersonBtn').textContent = t('save');
+  document.getElementById('saveBtn').textContent = t('saveTx');
+  document.getElementById('sharePersonReport').textContent = t('shareFactor');
+  document.getElementById('editPersonBtn').textContent = t('edit');
+  document.getElementById('deletePersonBtn').textContent = t('deletePerson');
+  document.getElementById('addFundBtn').textContent = t('addFund');
+  document.getElementById('applyCustomRange').textContent = t('applyRange');
+  document.getElementById('exportReportPdf').textContent = t('exportPdf');
+  const fundLabel = document.querySelector('#fundsModal .field label');
+  if (fundLabel) fundLabel.textContent = t('newFund');
+  document.getElementById('newFundInput').placeholder = t('newFundPh');
+  const customLabels = document.querySelectorAll('#customRangeBox .field label');
+  if (customLabels[0]) customLabels[0].textContent = t('fromDate');
+  if (customLabels[1]) customLabels[1].textContent = t('toDate');
+  // sound labels
+  const notifFields = document.querySelectorAll('#notifModal .field label');
+  if (notifFields[0]) notifFields[0].textContent = t('soundIn');
+  if (notifFields[1]) notifFields[1].textContent = t('soundOut');
+  if (notifFields[2]) notifFields[2].textContent = t('soundFail');
+  // type toggle
+  const typeBtns = document.querySelectorAll('#typeToggle button');
+  if (typeBtns[0]) typeBtns[0].textContent = t('incomeOne');
+  if (typeBtns[1]) typeBtns[1].textContent = t('expenseOne');
+  renderAll();
+}
+
+let data = { transactions: [], persons: [], funds: [{id:1, name:'صندوق اصلی'}], trash: [] };
+let currentFilter = 'all';
+let searchQuery = '';
+let editingId = null;
+let currentType = 'in';
+let editingPersonId = null;
+let currentPersonId = null;
+let personPeriod = 'all';
+let reportPeriod = 'today';
+let calYear, calMonth;
+let sounds = { in: true, out: true, fail: true };
+let customFrom = null, customTo = null;
+
+function toJalaliStr(iso) {
+  if (!iso) return '—';
+  const [y,m,d] = iso.split('-').map(Number);
+  const j = J.toJalaali(y,m,d);
+  return `${j.jy}/${String(j.jm).padStart(2,'0')}/${String(j.jd).padStart(2,'0')}`;
+}
+function todayJalali() {
+  const n = new Date();
+  const j = J.toJalaali(n.getFullYear(), n.getMonth()+1, n.getDate());
+  return `${j.jy}/${String(j.jm).padStart(2,'0')}/${String(j.jd).padStart(2,'0')}`;
+}
+function todayIso() {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+}
+function toAsciiDigits(str) {
+  return String(str || '')
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+function jalaliToIso(str) {
+  const clean = toAsciiDigits(str).replace(/[^\d/]/g, '').trim();
+  const p = clean.split('/').map(Number);
+  if (p.length !== 3 || p.some(n => !Number.isFinite(n))) return null;
+  if (p[0] < 1300 || p[0] > 1500 || p[1] < 1 || p[1] > 12 || p[2] < 1 || p[2] > 31) return null;
+  try {
+    if (!J || typeof J.toGregorian !== 'function') return null;
+    const g = J.toGregorian(p[0], p[1], p[2]);
+    if (!g || !g.gy) return null;
+    return `${g.gy}-${String(g.gm).padStart(2,'0')}-${String(g.gd).padStart(2,'0')}`;
+  } catch { return null; }
+}
+function formatMoney(n) {
+  const locale = currentLang === 'en' ? 'en-US' : 'fa-IR';
+  return new Intl.NumberFormat(locale).format(Math.round(n||0));
+}
+function formatMoneyInput(val) {
+  const num = toAsciiDigits(val).replace(/[^\d]/g, '');
+  if (!num) return '';
+  return Number(num).toLocaleString('en-US');
+}
+
+function playSound(type) {
+  if (type === 'in' && !sounds.in) return;
+  if (type === 'out' && !sounds.out) return;
+  if (type === 'fail' && !sounds.fail) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    if (type === 'in') {
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+      osc.start(); osc.stop(ctx.currentTime + 0.25);
+    } else if (type === 'out') {
+      osc.frequency.setValueAtTime(660, ctx.currentTime);
+      osc.frequency.setValueAtTime(440, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.start(); osc.stop(ctx.currentTime + 0.3);
+    } else {
+      osc.frequency.setValueAtTime(200, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    }
+  } catch(e) {}
+}
+
+/* ═══════ IndexedDB Layer ═══════ */
+const DB_NAME = 'AvaFinanceDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'appData';
+let dbInstance = null;
+let dbId = 'ava-session';
+try {
+  dbId = localStorage.getItem('ava_db_id') || ('ava-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8));
+  localStorage.setItem('ava_db_id', dbId);
+} catch (e) {
+  dbId = 'ava-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (dbInstance) { resolve(dbInstance); return; }
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: 'key' });
+      }
+    };
+    req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
+
+async function idbGet(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).get(key);
+    req.onsuccess = () => resolve(req.result ? req.result.value : null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSet(key, value) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put({ key, value, updatedAt: Date.now() });
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function idbSetMany(entries) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    entries.forEach(([key, value]) => store.put({ key, value, updatedAt: Date.now() }));
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function requestPersistentStorage() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      const already = await navigator.storage.persisted();
+      if (already) return true;
+      const granted = await navigator.storage.persist();
+      return granted;
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function load() {
+  try {
+    await openDB();
+    // Prefer IndexedDB; if missing or stale after IDB failure, use localStorage fallback
+    let stored = await idbGet('main');
+    let legacy = null;
+    try {
+      const raw = localStorage.getItem(STORAGE);
+      if (raw) legacy = JSON.parse(raw);
+    } catch (e) {}
+    if (!stored && legacy) {
+      stored = legacy;
+      try {
+        await idbSet('main', stored);
+        localStorage.removeItem(STORAGE);
+      } catch (e) {}
+    } else if (stored && legacy) {
+      // If fallback has more transactions (e.g. IDB write failed earlier), prefer richer copy
+      const st = Array.isArray(stored.transactions) ? stored.transactions.length : 0;
+      const lt = Array.isArray(legacy.transactions) ? legacy.transactions.length : 0;
+      if (lt > st) {
+        stored = legacy;
+        try { await idbSet('main', stored); } catch (e) {}
+      }
+    }
+    if (stored) {
+      data = stored;
+    }
+    if (!data.funds || !data.funds.length) data.funds = [{id:1, name: t('defaultFund') || 'صندوق اصلی'}];
+    if (!data.persons) data.persons = [];
+    if (!data.transactions) data.transactions = [];
+    if (!data.trash) data.trash = [];
+    // purge trash older than 30 days
+    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    data.trash = data.trash.filter(item => (item.deletedAt || 0) > cutoff);
+  } catch (err) {
+    console.error('DB load error', err);
+    try {
+      const raw = localStorage.getItem(STORAGE);
+      if (raw) data = JSON.parse(raw);
+    } catch {}
+    if (!data.funds || !data.funds.length) data.funds = [{id:1, name:'صندوق اصلی'}];
+    if (!data.persons) data.persons = [];
+    if (!data.transactions) data.transactions = [];
+    if (!data.trash) data.trash = [];
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) || 'auto');
+  try {
+    const s = JSON.parse(localStorage.getItem(SOUND_KEY) || '{}');
+    sounds = { in: s.in !== false, out: s.out !== false, fail: s.fail !== false };
+  } catch {}
+  // Request persistent storage (non-blocking)
+  requestPersistentStorage().then(ok => {
+    if (!ok && navigator.storage) {
+      console.info('Persistent storage not granted — recommend regular backups');
+    }
+  });
+}
+
+async function save() {
+  try {
+    await idbSet('main', {
+      transactions: data.transactions,
+      persons: data.persons,
+      funds: data.funds,
+      trash: data.trash || []
+    });
+    return true;
+  } catch (err) {
+    console.error('DB save error', err);
+    // emergency fallback
+    try { localStorage.setItem(STORAGE, JSON.stringify(data)); } catch (e) {}
+    showToast(currentLang === 'en' ? 'Storage error — data may not persist' : 'خطا در ذخیره‌سازی — حتماً پشتیبان بگیرید');
+    return false;
+  }
+}
+
+/* ═══════ Backup Encryption (AES-GCM) ═══════ */
+async function deriveKey(password, salt) {
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptBackup(jsonStr, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt);
+  const encoded = new TextEncoder().encode(jsonStr);
+  const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+  const combined = new Uint8Array(salt.length + iv.length + cipher.byteLength);
+  combined.set(salt, 0);
+  combined.set(iv, salt.length);
+  combined.set(new Uint8Array(cipher), salt.length + iv.length);
+  // base64
+  let binary = '';
+  combined.forEach(b => binary += String.fromCharCode(b));
+  return btoa(binary);
+}
+
+async function decryptBackup(b64, password) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const salt = bytes.slice(0, 16);
+  const iv = bytes.slice(16, 28);
+  const data = bytes.slice(28);
+  const key = await deriveKey(password, salt);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+  return new TextDecoder().decode(plain);
+}
+
+function buildBackupObject() {
+  return {
+    app: 'آوا',
+    appId: 'ava-finance',
+    structureVersion: 2,
+    dbVersion: DB_VERSION,
+    dbId: dbId,
+    exportedAt: new Date().toISOString(),
+    exportedAtJalali: todayJalali(),
+    transactions: data.transactions,
+    persons: data.persons,
+    funds: data.funds,
+    trash: data.trash || []
+  };
+}
+
+function applyTheme(mode) {
+  localStorage.setItem(THEME_KEY, mode);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === mode));
+  if (mode === 'auto') {
+    document.documentElement.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', mode);
+  }
+}
+
+function calcTotals(txs = data.transactions) {
+  let tin = 0, tout = 0;
+  txs.forEach(t => { if (t.type==='in') tin += t.amount; else tout += t.amount; });
+  return { tin, tout, bal: tin - tout };
+}
+
+function filterByPeriod(txs, period) {
+  const now = new Date();
+  const today = todayIso();
+  if (period === 'all') return txs;
+  if (period === 'today') return txs.filter(t => t.date === today);
+  if (period === 'week') {
+    const day = now.getDay();
+    const diffToSat = (day + 1) % 7;
+    const sat = new Date(now); sat.setDate(now.getDate() - diffToSat);
+    const from = sat.toISOString().slice(0,10);
+    return txs.filter(t => t.date >= from && t.date <= today);
+  }
+  if (period === 'month') return txs.filter(t => t.date.startsWith(today.slice(0,7)));
+  if (period === 'year') return txs.filter(t => t.date.startsWith(today.slice(0,4)));
+  if (period === 'custom' && customFrom && customTo) return txs.filter(t => t.date >= customFrom && t.date <= customTo);
+  return txs;
+}
+function periodLabel(period) {
+  if (period === 'today') return t('today');
+  if (period === 'week') return t('thisWeek');
+  if (period === 'month') return t('thisMonth');
+  if (period === 'year') return t('thisYear');
+  if (period === 'custom') return (customFrom && customTo) ? `${toJalaliStr(customFrom)} – ${toJalaliStr(customTo)}` : t('periodCustom');
+  return t('overall');
+}
+
+function renderHome() {
+  const { tin, tout, bal } = calcTotals();
+  const el = document.getElementById('balanceValue');
+  el.textContent = formatMoney(bal);
+  el.classList.toggle('neg', bal < 0);
+  document.getElementById('totalIn').textContent = formatMoney(tin);
+  document.getElementById('totalOut').textContent = formatMoney(tout);
+
+  // Today summary
+  const todayTx = data.transactions.filter(tx => tx.date === todayIso());
+  const todayTotals = calcTotals(todayTx);
+  const strip = document.getElementById('todayStrip');
+  if (strip) {
+    if (!todayTx.length) {
+      strip.innerHTML = `<span>${t('noTxToday')}</span>`;
+    } else {
+      strip.innerHTML = `<span><strong>${t('todaySummary')}</strong> · ${todayTx.length} ${t('transactions')}</span>
+        <span><span class="pos">+${formatMoney(todayTotals.tin)}</span> / <span class="neg">−${formatMoney(todayTotals.tout)}</span></span>`;
+    }
+  }
+
+  // Backup status
+  const bEl = document.getElementById('backupStatus');
+  if (bEl) {
+    const last = lastBackupAt ? Number(lastBackupAt) : null;
+    const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
+    const stale = days === null || days >= 7;
+    bEl.className = 'backup-status' + (stale ? ' warn' : '');
+    const label = last
+      ? `${t('lastBackup')}: ${toJalaliStr(new Date(last).toISOString().slice(0,10))}${days !== null && days > 0 ? ` (${days}d)` : ''}`
+      : t('neverBackup');
+    bEl.innerHTML = `<span>${stale ? '⚠️ ' : '✓ '}${label}</span><button type="button" id="backupNowBtn">${t('backupNow')}</button>`;
+    const btn = document.getElementById('backupNowBtn');
+    if (btn) btn.onclick = () => exportJSON();
+    if (stale && days !== null && days >= 7) {
+      // soft reminder toast once per session
+      if (!window._backupReminded) {
+        window._backupReminded = true;
+        setTimeout(() => showToast(t('backupReminder')), 2500);
+      }
+    }
+  }
+
+  // License notice on today-strip so backup status stays visible
+  try {
+    const strip = document.getElementById('todayStrip');
+    if (strip && licenseState.status === 'trial' && isFinalDayWarning()) {
+      const h = trialHoursLeft();
+      const extra = document.createElement('div');
+      extra.className = 'backup-status warn';
+      extra.style.margin = '0 0 8px';
+      extra.innerHTML = `<span>⚠️ ${t('licenseTrial')}: ${h ?? '—'} ${t('licenseHoursLeft')||'h'}</span><button type="button" id="openLicenseBtn">${t('licenseStatus')}</button>`;
+      // insert before backup status if not already present
+      if (!document.getElementById('openLicenseBtn')) {
+        bEl?.parentNode?.insertBefore(extra, bEl);
+        document.getElementById('openLicenseBtn').onclick = () => openLicenseModal();
+      }
+    } else if (strip && licenseState.status === 'expired') {
+      if (!document.getElementById('openLicenseBtn') && bEl) {
+        const extra = document.createElement('div');
+        extra.className = 'backup-status warn';
+        extra.style.margin = '0 0 8px';
+        extra.innerHTML = `<span>🔒 ${t('licenseExpired')}</span><button type="button" id="openLicenseBtn">${t('licenseActivate')}</button>`;
+        bEl.parentNode?.insertBefore(extra, bEl);
+        document.getElementById('openLicenseBtn').onclick = () => openLicenseModal();
+      }
+    }
+  } catch (_) {}
+
+  let list = data.transactions.filter(t => {
+    if (currentFilter !== 'all' && t.type !== currentFilter) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const person = data.persons.find(p => p.id === t.personId);
+      const text = (t.title + ' ' + (t.note||'') + ' ' + (person?.name||'')).toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+  const box = document.getElementById('txList');
+  if (!list.length) {
+    box.innerHTML = `<div class="empty"><div class="empty-icon">🍃</div><p>${t('emptyTx')}</p><span>${t('emptyTxHint')}</span></div>`;
+    return;
+  }
+  box.innerHTML = list.map(tx => {
+    const person = data.persons.find(p => p.id === tx.personId);
+    const fund = data.funds.find(f => f.id === tx.fundId);
+    return `<div class="item-wrap" data-id="${tx.id}">
+      <div class="item-actions">
+        <div class="item-action edit" data-edit="${tx.id}">${t('edit')}</div>
+        <div class="item-action delete" data-del="${tx.id}">${t('delete')}</div>
+      </div>
+      <div class="item" data-id="${tx.id}">
+        <div class="item-icon ${tx.type}">${tx.type==='in'?'+':'−'}</div>
+        <div class="item-main">
+          <div class="item-title">${esc(tx.title)}</div>
+          <div class="item-meta">${toJalaliStr(tx.date)}${person?' · '+esc(person.name):''}${fund?' · '+esc(fund.name):''}${tx.method?' · '+esc(tx.method):''}</div>
+        </div>
+        <div class="item-amount ${tx.type}">${tx.type==='in'?'+':'−'}${formatMoney(tx.amount)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  bindSwipe();
+}
+
+function renderPersons() {
+  const box = document.getElementById('personsList');
+  if (!data.persons.length) {
+    box.innerHTML = `<div class="empty"><div class="empty-icon">🤝</div><p>${t('emptyPersons')}</p><span>${t('emptyPersonsHint')}</span></div>`;
+    return;
+  }
+  box.innerHTML = data.persons.map(p => {
+    const txs = data.transactions.filter(t => t.personId === p.id);
+    const { tin, tout } = calcTotals(txs);
+    return `<div class="person-card" data-pid="${p.id}">
+      <div class="person-avatar">${esc((p.name||"?").charAt(0))}</div>
+      <div class="person-info">
+        <div class="person-name">${esc(p.name)}</div>
+        <div class="person-stats">${txs.length} ${t('transactions')} · ${t('incomeOne')} ${formatMoney(tin)} · ${t('expenseOne')} ${formatMoney(tout)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openPersonDetail(pid) {
+  currentPersonId = pid; personPeriod = 'all';
+  const p = data.persons.find(x => x.id === pid);
+  if (!p) return;
+  document.getElementById('personDetailTitle').textContent = p.name;
+  document.querySelectorAll('#personPeriodChips .chip').forEach(c => c.classList.toggle('active', c.dataset.period === 'all'));
+  renderPersonDetail();
+  document.getElementById('personDetailModal').classList.add('open');
+}
+
+function renderPersonDetail() {
+  let txs = data.transactions.filter(t => t.personId === currentPersonId);
+  txs = filterByPeriod(txs, personPeriod);
+  const { tin, tout, bal } = calcTotals(txs);
+  document.getElementById('personDetailStats').innerHTML = `
+    <div class="report-card" style="margin:0 0 12px">
+      <div class="report-row"><span>${t('income')}</span><span class="val" style="color:var(--in)">${formatMoney(tin)}</span></div>
+      <div class="report-row"><span>${t('expense')}</span><span class="val" style="color:var(--out)">${formatMoney(tout)}</span></div>
+      <div class="report-row"><span>${t('balance')}</span><span class="val">${formatMoney(bal)}</span></div>
+    </div>`;
+  const box = document.getElementById('personTxList');
+  if (!txs.length) {
+    box.innerHTML = `<div class="empty" style="padding:24px"><p>${t('emptyPeriod')}</p></div>`;
+    return;
+  }
+  box.innerHTML = txs.sort((a,b)=>b.date.localeCompare(a.date)).map(t => `
+    <div class="item" data-id="${t.id}">
+      <div class="item-icon ${t.type}">${t.type==='in'?'+':'−'}</div>
+      <div class="item-main">
+        <div class="item-title">${esc(t.title)}</div>
+        <div class="item-meta">${toJalaliStr(t.date)} · ${esc(t.method||'')}</div>
+      </div>
+      <div class="item-amount ${t.type}">${formatMoney(t.amount)}</div>
+    </div>`).join('');
+}
+
+function renderFunds() {
+  const box = document.getElementById('fundsList');
+  box.innerHTML = data.funds.map(f => {
+    const txs = data.transactions.filter(t => t.fundId === f.id);
+    const { bal } = calcTotals(txs);
+    return `<div class="item" style="cursor:default">
+      <div class="item-icon in">🏦</div>
+      <div class="item-main"><div class="item-title">${esc(f.name)}</div><div class="item-meta">${txs.length} تراکنش</div></div>
+      <div class="item-amount" style="color:var(--ink)">${formatMoney(bal)}</div>
+      <button class="item-action delete" data-fund-del="${f.id}" style="position:static;width:28px;height:28px;border-radius:8px;border:none;font-size:14px;cursor:pointer;background:var(--out-soft);color:var(--out)">×</button>
+    </div>`;
+  }).join('');
+}
+
+function renderReport() {
+  const txs = filterByPeriod(data.transactions, reportPeriod);
+  const { tin, tout, bal } = calcTotals(txs);
+  let html = `<div class="report-card" id="reportSummaryCard">
+    <div class="report-title">${t('summary')} ${periodLabel(reportPeriod)}</div>
+    <div class="report-row"><span>${t('txCount')}</span><span class="val">${txs.length}</span></div>
+    <div class="report-row"><span>${t('income')}</span><span class="val" style="color:var(--in)">${formatMoney(tin)}</span></div>
+    <div class="report-row"><span>${t('expense')}</span><span class="val" style="color:var(--out)">${formatMoney(tout)}</span></div>
+    <div class="report-row"><span>${t('balance')}</span><span class="val">${formatMoney(bal)}</span></div>
+  </div>`;
+  html += `<div class="report-card"><div class="report-title">${t('byFund')}</div>`;
+  data.funds.forEach(f => {
+    const ft = txs.filter(x => x.fundId === f.id);
+    if (!ft.length) return;
+    const c = calcTotals(ft);
+    html += `<div class="report-row"><span>${esc(f.name)} (${ft.length})</span><span class="val">${formatMoney(c.bal)}</span></div>`;
+  });
+  html += `</div>`;
+  if (txs.length) {
+    html += `<div class="report-card"><div class="report-title">${t('txList')}</div>`;
+    txs.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,50).forEach(tx => {
+      const person = data.persons.find(p => p.id === tx.personId);
+      html += `<div class="report-row" style="font-size:12.5px">
+        <span>${toJalaliStr(tx.date)} · ${esc(tx.title)}${person?' ('+esc(person.name)+')':''}</span>
+        <span class="val" style="color:${tx.type==='in'?'var(--in)':'var(--out)'}">${tx.type==='in'?'+':'-'}${formatMoney(tx.amount)}</span>
+      </div>`;
+    });
+    if (txs.length > 50) html += `<div style="font-size:11px;color:var(--muted);margin-top:6px">+${txs.length-50}</div>`;
+    html += `</div>`;
+  }
+  document.getElementById('reportContent').innerHTML = html;
+}
+
+async function loadExportLibs() {
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    if (document.querySelector(`script[data-ava-lib="${src}"]`)) {
+      resolve(); return;
+    }
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.dataset.avaLib = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('lib_load_failed'));
+    document.head.appendChild(s);
+  });
+  try {
+    if (typeof html2canvas !== 'function') {
+      await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+    }
+    if (!window.jspdf) {
+      await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
+    }
+    return true;
+  } catch (e) {
+    showToast(t('exportOfflineError') || 'برای خروجی PDF/تصویر به اینترنت نیاز است');
+    return false;
+  }
+}
+
+async function exportReportPDF() {
+  showToast(currentLang==='en'?'Building PDF…':'در حال ساخت PDF…');
+  const reportEl = document.getElementById('reportContent');
+  if (!reportEl) { showToast(t('pdfError')); return; }
+  if (!(await loadExportLibs())) return;
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation:'p', unit:'mm', format:'a4' });
+    const canvas = await html2canvas(reportEl, { backgroundColor:'#ffffff', scale:2 });
+    const imgData = canvas.toDataURL('image/png');
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 10;
+    const imgW = pageW - margin*2;
+    const imgH = (canvas.height * imgW) / canvas.width;
+    let heightLeft = imgH, position = margin;
+    doc.addImage(imgData, 'PNG', margin, position, imgW, imgH);
+    heightLeft -= (pageH - margin*2);
+    while (heightLeft > 0) {
+      position = heightLeft - imgH + margin;
+      doc.addPage();
+      doc.addImage(imgData, 'PNG', margin, position, imgW, imgH);
+      heightLeft -= (pageH - margin*2);
+    }
+    doc.save(`ava-report-${periodLabel(reportPeriod).replace(/\s/g,'-')}.pdf`);
+    showToast(t('pdfDone'));
+  } catch(err) { console.error(err); showToast(t('pdfError')); }
+}
+
+function initCal() {
+  const n = new Date();
+  const j = J.toJalaali(n.getFullYear(), n.getMonth()+1, n.getDate());
+  calYear = j.jy; calMonth = j.jm;
+  renderCal();
+}
+function renderCal() {
+  document.getElementById('calTitle').textContent = `${calYear}/${String(calMonth).padStart(2,'0')}`;
+  const first = J.toGregorian(calYear, calMonth, 1);
+  const firstDate = new Date(first.gy, first.gm-1, first.gd);
+  let startDay = (firstDate.getDay() + 1) % 7;
+  const daysInMonth = calMonth <= 6 ? 31 : (calMonth <= 11 ? 30 : (J.isLeapJalaaliYear(calYear)?30:29));
+  const dayNames = ['ش','ی','د','س','چ','پ','ج'];
+  let html = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+  for (let i=0; i<startDay; i++) html += `<div class="cal-day other"></div>`;
+  const todayJ = todayJalali().split('/').map(Number);
+  for (let d=1; d<=daysInMonth; d++) {
+    const isToday = todayJ[0]===calYear && todayJ[1]===calMonth && todayJ[2]===d;
+    const g = J.toGregorian(calYear, calMonth, d);
+    html += `<div class="cal-day ${isToday?'today':''}" data-j="${calYear}-${calMonth}-${d}"><span>${d}</span><span class="g">${g.gd}</span></div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+  showCalDay(todayIso());
+}
+function showCalDay(iso) {
+  const txs = data.transactions.filter(t => t.date === iso).sort((a,b)=>b.id-a.id);
+  const box = document.getElementById('calTxList');
+  if (!txs.length) { box.innerHTML = `<div class="empty" style="padding:20px"><p>${t('emptyDay')}</p></div>`; return; }
+  box.innerHTML = txs.map(t => {
+    const person = data.persons.find(p => p.id === t.personId);
+    return `<div class="item" data-id="${t.id}">
+      <div class="item-icon ${t.type}">${t.type==='in'?'+':'−'}</div>
+      <div class="item-main"><div class="item-title">${esc(t.title)}</div><div class="item-meta">${person?esc(person.name)+' · ':''}${esc(t.method||'')}</div></div>
+      <div class="item-amount ${t.type}">${formatMoney(t.amount)}</div>
+    </div>`;
+  }).join('');
+}
+
+function fillSelects() {
+  document.getElementById('personSelect').innerHTML = `<option value="">${t('noPerson')}</option>` + data.persons.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  document.getElementById('fundSelect').innerHTML = data.funds.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('');
+}
+function openTxModal(edit = null) {
+  if (!assertCanWrite()) return;
+  editingId = edit ? edit.id : null;
+  document.getElementById('txModalTitle').textContent = edit ? t('editTx') : t('addTx');
+  currentType = edit ? edit.type : 'in';
+  document.querySelectorAll('#typeToggle button').forEach(b => b.classList.toggle('active', b.dataset.type === currentType));
+  fillSelects();
+  document.getElementById('amountInput').value = edit ? formatMoneyInput(edit.amount) : '';
+  document.getElementById('titleInput').value = edit ? edit.title : '';
+  document.getElementById('noteInput').value = edit ? (edit.note||'') : '';
+  document.getElementById('dateInput').value = edit ? toJalaliStr(edit.date) : todayJalali();
+  document.getElementById('personSelect').value = edit?.personId || '';
+  document.getElementById('methodSelect').value = edit?.method || 'کارت به کارت';
+  document.getElementById('fundSelect').value = edit?.fundId || (data.funds[0]?.id || '');
+  document.getElementById('txModal').classList.add('open');
+  setTimeout(() => document.getElementById('amountInput').focus(), 280);
+}
+async function saveTx() {
+  if (!assertCanWrite()) return;
+  const amount = parseInt(toAsciiDigits(document.getElementById('amountInput').value).replace(/[^\d]/g,''), 10);
+  const title = document.getElementById('titleInput').value.trim();
+  const note = document.getElementById('noteInput').value.trim();
+  const jalali = document.getElementById('dateInput').value.trim();
+  const personId = document.getElementById('personSelect').value ? Number(document.getElementById('personSelect').value) : null;
+  const method = document.getElementById('methodSelect').value;
+  const fundId = Number(document.getElementById('fundSelect').value);
+  if (!amount || amount <= 0) { playSound('fail'); showToast(t('invalidAmount')); return; }
+  if (!title) { playSound('fail'); showToast(t('needTitle')); return; }
+  if (!fundId) { playSound('fail'); showToast(t('needFund')); return; }
+  if (!jalali) { playSound('fail'); showToast(t('invalidDate') || 'تاریخ نامعتبر است'); return; }
+  const iso = jalaliToIso(jalali);
+  if (!iso) { playSound('fail'); showToast(t('invalidDate') || 'تاریخ نامعتبر است'); return; }
+  if (editingId) {
+    const idx = data.transactions.findIndex(x => x.id === editingId);
+    if (idx !== -1) data.transactions[idx] = { ...data.transactions[idx], type:currentType, amount, title, note, date:iso, personId, method, fundId };
+    playSound(currentType); showToast(t('txEdited'));
+  } else {
+    // Duplicate detection: same amount+title+type within last 60s
+    const now = Date.now();
+    const dup = data.transactions.find(x =>
+      x.type === currentType && x.amount === amount && x.title === title &&
+      Math.abs((x.id || 0) - now) < 60000
+    );
+    if (dup) {
+      const proceed = await appConfirm(t('dupWarn'), t('confirm'), false);
+      if (!proceed) return;
+    }
+    data.transactions.push({ id: now, type: currentType, amount, title, note, date: iso, personId, method, fundId });
+    playSound(currentType); showToast(currentType === 'in' ? t('txSavedIn') : t('txSavedOut'));
+  }
+  await save(); renderAll(); closeAllModals();
+}
+async function deleteTx(id) {
+  if (!assertCanWrite()) return;
+  const ok = await appConfirm(t('confirmDeleteTx'), t('delete'), true);
+  if (!ok) return;
+  const tx = data.transactions.find(x => x.id === id);
+  if (tx) {
+    if (!data.trash) data.trash = [];
+    data.trash.push({ type: 'transaction', item: tx, deletedAt: Date.now() });
+  }
+  data.transactions = data.transactions.filter(x => x.id !== id);
+  await save(); renderAll(); showToast(t('txDeleted'));
+}
+async function savePerson() {
+  if (!assertCanWrite()) return;
+  const name = document.getElementById('personNameInput').value.trim();
+  const note = document.getElementById('personNoteInput').value.trim();
+  if (!name) { showToast(t('needTitle')); return; }
+  if (editingPersonId) {
+    const p = data.persons.find(x => x.id === editingPersonId);
+    if (p) { p.name = name; p.note = note; }
+    await save();
+    showToast(t('personEdited'));
+  } else {
+    data.persons.push({ id:Date.now(), name, note });
+    await save();
+    showToast(t('personAdded'));
+  }
+  renderPersons(); closeAllModals();
+}
+async function deletePerson() {
+  if (!assertCanWrite()) return;
+  const ok = await appConfirm(t('deletePersonKeep') + ' ' + t('confirmDeletePerson'), t('deletePerson'), true);
+  if (!ok) return;
+  const person = data.persons.find(p => p.id === currentPersonId);
+  data.transactions.forEach(tx => { if (tx.personId === currentPersonId) tx.personId = null; });
+  if (person) {
+    if (!data.trash) data.trash = [];
+    data.trash.push({ type: 'person', item: person, deletedAt: Date.now() });
+  }
+  data.persons = data.persons.filter(p => p.id !== currentPersonId);
+  await save(); renderAll(); closeAllModals(); showToast(t('personDeleted'));
+}
+async function addFund() {
+  if (!assertCanWrite()) return;
+  const name = document.getElementById('newFundInput').value.trim();
+  if (!name) { showToast(t('needFundName')); return; }
+  data.funds.push({ id:Date.now(), name });
+  document.getElementById('newFundInput').value = '';
+  await save();
+  renderFunds();
+  showToast(t('fundAdded'));
+}
+function renderTrash() {
+  const box = document.getElementById('trashList');
+  if (!data.trash) data.trash = [];
+  if (!data.trash.length) {
+    box.innerHTML = `<div class="empty" style="padding:28px"><p>${t('trashEmpty')}</p></div>`;
+    return;
+  }
+  box.innerHTML = data.trash.slice().reverse().map((entry, revIdx) => {
+    const idx = data.trash.length - 1 - revIdx;
+    const when = entry.deletedAt ? toJalaliStr(new Date(entry.deletedAt).toISOString().slice(0,10)) : '—';
+    if (entry.type === 'transaction' && entry.item) {
+      const tx = entry.item;
+      return `<div class="item" style="cursor:default">
+        <div class="item-icon ${tx.type}">${tx.type==='in'?'+':'−'}</div>
+        <div class="item-main">
+          <div class="item-title">${esc(tx.title)} · ${formatMoney(tx.amount)}</div>
+          <div class="item-meta">${t('txLabel')} · ${when}</div>
+        </div>
+        <button class="chip" data-restore="${idx}" style="padding:6px 12px;font-size:12px">${t('restoreItem')}</button>
+      </div>`;
+    }
+    if (entry.type === 'person' && entry.item) {
+      const p = entry.item;
+      return `<div class="item" style="cursor:default">
+        <div class="item-icon in">👤</div>
+        <div class="item-main">
+          <div class="item-title">${esc(p.name)}</div>
+          <div class="item-meta">${t('personLabel')} · ${when}</div>
+        </div>
+        <button class="chip" data-restore="${idx}" style="padding:6px 12px;font-size:12px">${t('restoreItem')}</button>
+      </div>`;
+    }
+    return '';
+  }).join('');
+}
+
+async function restoreTrashItem(idx) {
+  if (!assertCanWrite()) return;
+  if (!data.trash || !data.trash[idx]) return;
+  const entry = data.trash[idx];
+  if (entry.type === 'transaction' && entry.item) {
+    // avoid id collision
+    const item = { ...entry.item };
+    if (data.transactions.some(x => x.id === item.id)) item.id = Date.now();
+    data.transactions.push(item);
+  } else if (entry.type === 'person' && entry.item) {
+    const item = { ...entry.item };
+    if (data.persons.some(x => x.id === item.id)) item.id = Date.now();
+    data.persons.push(item);
+  }
+  data.trash.splice(idx, 1);
+  await save();
+  renderTrash();
+  renderAll();
+  showToast(t('restored'));
+}
+
+async function emptyTrash() {
+  if (!assertCanWrite()) return;
+  const ok = await appConfirm(t('emptyTrashConfirm'), t('emptyTrash'), true);
+  if (!ok) return;
+  data.trash = [];
+  await save();
+  renderTrash();
+  showToast(t('cleared'));
+}
+
+async function deleteFund(id) {
+  if (!assertCanWrite()) return;
+  if (data.funds.length <= 1) { showToast(t('minOneFund')); return; }
+  const ok = await appConfirm(t('confirmDeleteFund'), t('delete'), true);
+  if (!ok) return;
+  data.funds = data.funds.filter(f => f.id !== id);
+  data.transactions.forEach(t => { if (t.fundId === id) t.fundId = data.funds[0].id; });
+  await save(); renderFunds(); renderHome(); showToast(t('fundDeleted'));
+}
+
+async function exportJSON() {
+  const payload = buildBackupObject();
+  const useEncrypt = confirm(currentLang === 'en'
+    ? 'Encrypt backup with a password?\n(OK = Yes, Cancel = No)'
+    : 'آیا می‌خواهید فایل پشتیبان را با رمز عبور رمزگذاری کنید؟\n(تأیید = بله، انصراف = خیر)');
+  let content, filename;
+  if (useEncrypt) {
+    const password = prompt(currentLang === 'en' ? 'Enter backup password (min 4 chars):' : 'رمز عبور پشتیبان را وارد کنید (حداقل ۴ کاراکتر):');
+    if (!password || password.length < 4) { showToast(currentLang === 'en' ? 'Password too short' : 'رمز کوتاه است'); return; }
+    const confirmPw = prompt(currentLang === 'en' ? 'Confirm password:' : 'تأیید رمز عبور:');
+    if (password !== confirmPw) { showToast(currentLang === 'en' ? 'Passwords do not match' : 'رمزها یکسان نیستند'); return; }
+    try {
+      const encrypted = await encryptBackup(JSON.stringify(payload), password);
+      content = JSON.stringify({
+        app: 'آوا',
+        encrypted: true,
+        structureVersion: 2,
+        exportedAt: payload.exportedAt,
+        payload: encrypted
+      }, null, 2);
+      filename = `ava-backup-encrypted-${todayJalali().replace(/\//g,'-')}.json`;
+    } catch (e) {
+      console.error(e);
+      showToast(currentLang === 'en' ? 'Encryption failed' : 'رمزگذاری ناموفق بود');
+      return;
+    }
+  } else {
+    content = JSON.stringify(payload, null, 2);
+    filename = `ava-backup-${todayJalali().replace(/\//g,'-')}.json`;
+  }
+  dl(new Blob([content], { type: 'application/json' }), filename);
+  lastBackupAt = String(Date.now());
+  localStorage.setItem(LAST_BACKUP_KEY, lastBackupAt);
+  showToast(t('backupDone'));
+  renderHome();
+}
+
+async function importJSON(file) {
+  // Restore is allowed even after trial expiry (data recovery)
+  const r = new FileReader();
+  r.onload = async (e) => {
+    try {
+      let d = JSON.parse(e.target.result);
+      if (d.encrypted && d.payload) {
+        if (!hasWebCrypto()) {
+          showToast(t('needHttps') || 'برای رمزگشایی به HTTPS یا file:// نیاز است');
+          return;
+        }
+        const password = prompt(currentLang === 'en' ? 'Enter backup password:' : 'رمز عبور پشتیبان را وارد کنید:');
+        if (!password) return;
+        try {
+          const plain = await decryptBackup(d.payload, password);
+          d = JSON.parse(plain);
+        } catch {
+          showToast(currentLang === 'en' ? 'Wrong password or corrupt file' : 'رمز اشتباه یا فایل خراب است');
+          return;
+        }
+      }
+      if (!d || typeof d !== 'object' || !Array.isArray(d.transactions)) {
+        showToast(t('invalidFile'));
+        return;
+      }
+      if (d.persons != null && !Array.isArray(d.persons)) { showToast(t('invalidFile')); return; }
+      if (d.funds != null && !Array.isArray(d.funds)) { showToast(t('invalidFile')); return; }
+      if (d.trash != null && !Array.isArray(d.trash)) { showToast(t('invalidFile')); return; }
+      const ver = d.structureVersion || d.version || 1;
+      if (ver > 2) {
+        showToast(currentLang === 'en' ? 'Backup is from a newer app version' : 'این پشتیبان از نسخه جدیدتر برنامه است');
+        return;
+      }
+      for (const tx of d.transactions) {
+        if (!tx || typeof tx !== 'object') { showToast(t('invalidFile')); return; }
+        if (typeof tx.amount !== 'number' || !Number.isFinite(tx.amount)) { showToast(t('invalidFile')); return; }
+        if (tx.type !== 'in' && tx.type !== 'out') { showToast(t('invalidFile')); return; }
+        if (!tx.date || typeof tx.date !== 'string') { showToast(t('invalidFile')); return; }
+      }
+      if (!(await appConfirm(t('confirmRestore'), t('backup'), true))) return;
+
+      // Safety snapshot of current finance data before overwrite
+      try {
+        await idbSet('main_backup_before_restore', {
+          transactions: data.transactions,
+          persons: data.persons,
+          funds: data.funds,
+          trash: data.trash || [],
+          savedAt: Date.now()
+        });
+      } catch (snapErr) {
+        console.warn('pre-restore snapshot failed', snapErr);
+      }
+
+      const newData = {
+        transactions: d.transactions || [],
+        persons: Array.isArray(d.persons) ? d.persons : [],
+        funds: (Array.isArray(d.funds) && d.funds.length) ? d.funds : [{ id: 1, name: t('defaultFund') }],
+        trash: Array.isArray(d.trash) ? d.trash : []
+      };
+      const ok = await idbSet('main', newData);
+      if (ok === false) {
+        showToast(t('invalidFile'));
+        return;
+      }
+      data = newData;
+      await save();
+      renderAll();
+      showToast(t('restoreDone'));
+    } catch (err) {
+      console.error(err);
+      showToast(t('invalidFile'));
+    }
+  };
+  r.readAsText(file);
+}
+function exportCSV() {
+  const csvSafe = (s) => {
+    let v = String(s ?? '');
+    if (/^[=+\-@]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  };
+  const header = 'تاریخ,نوع,مبلغ,عنوان,شخص,روش,صندوق,توضیحات\n';
+  const rows = data.transactions.map(t => {
+    const person = data.persons.find(p=>p.id===t.personId)?.name||'';
+    const fund = data.funds.find(f=>f.id===t.fundId)?.name||'';
+    return [
+      csvSafe(toJalaliStr(t.date)),
+      csvSafe(t.type==='in'?'دریافت':'پرداخت'),
+      csvSafe(t.amount),
+      csvSafe(t.title||''),
+      csvSafe(person),
+      csvSafe(t.method||''),
+      csvSafe(fund),
+      csvSafe(t.note||'')
+    ].join(',');
+  }).join('\n');
+  dl(new Blob(['\uFEFF'+header+rows],{type:'text/csv;charset=utf-8'}), `ava-export-${todayJalali().replace(/\//g,'-')}.csv`);
+  showToast(t('csvDone'));
+}
+async function saveImage() {
+  showToast(currentLang==='en'?'Preparing…':'در حال آماده‌سازی…');
+  if (!(await loadExportLibs())) return;
+  document.body.classList.add('capturing');
+  try {
+    const canvas = await html2canvas(document.getElementById('pageHome'), {backgroundColor:getComputedStyle(document.body).backgroundColor, scale:2});
+    canvas.toBlob(b => { dl(b, `ava-${todayJalali().replace(/\//g,'-')}.png`); showToast(t('imageDone')); });
+  } catch { showToast(currentLang==='en'?'Image error':'خطا در ذخیره تصویر'); }
+  finally { document.body.classList.remove('capturing'); }
+}
+function dl(blob, name) { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); URL.revokeObjectURL(a.href); }
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),2400); }
+function closeAllModals(){ document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open')); }
+function renderAll(){ renderHome(); renderPersons(); if(document.getElementById('pageCalendar').classList.contains('active')) renderCal(); }
+
+function bindSwipe() {
+  document.querySelectorAll('#txList .item-wrap').forEach(wrap => {
+    const item = wrap.querySelector('.item');
+    if (!item || item._swipeBound) return;
+    item._swipeBound = true;
+    let startX=0, currentX=0, dragging=false;
+    item.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX; currentX = startX; dragging = true;
+      item.style.transition = 'none';
+      document.querySelectorAll('.item.swiped-left,.item.swiped-right').forEach(el => {
+        if (el !== item) { el.classList.remove('swiped-left','swiped-right'); el.style.transform=''; }
+      });
+    }, {passive:true});
+    item.addEventListener('touchmove', e => {
+      if (!dragging) return;
+      currentX = e.touches[0].clientX;
+      let dx = currentX - startX;
+      if (dx > 76) dx = 76; if (dx < -76) dx = -76;
+      item.style.transform = `translateX(${dx}px)`;
+    }, {passive:true});
+    item.addEventListener('touchend', () => {
+      if (!dragging) return; dragging = false;
+      item.style.transition = 'transform .25s';
+      const dx = currentX - startX;
+      item.classList.remove('swiped-left','swiped-right');
+      if (dx < -50) { item.classList.add('swiped-left'); item.style.transform='translateX(-76px)'; }
+      else if (dx > 50) { item.classList.add('swiped-right'); item.style.transform='translateX(76px)'; }
+      else { item.style.transform=''; }
+    });
+  });
+}
+
+function sharePersonFactor() {
+  const p = data.persons.find(x => x.id === currentPersonId);
+  if (!p) return;
+  let txs = filterByPeriod(data.transactions.filter(t => t.personId === currentPersonId), personPeriod);
+  const { tin, tout, bal } = calcTotals(txs);
+  let text = `فاکتور / گزارش آوا\nشخص: ${p.name}\nبازه: ${periodLabel(personPeriod)}\n────────────────\nدریافت‌ها: ${formatMoney(tin)} تومان\nپرداخت‌ها: ${formatMoney(tout)} تومان\nمانده: ${formatMoney(bal)} تومان\nتعداد: ${txs.length} تراکنش\n────────────────\n`;
+  txs.sort((a,b)=>b.date.localeCompare(a.date)).forEach(t => {
+    text += `${toJalaliStr(t.date)} | ${t.type==='in'?'دریافت':'پرداخت'} | ${formatMoney(t.amount)} | ${t.title}\n`;
+  });
+  text += `\nساخته‌شده با آوا`;
+  if (navigator.share) navigator.share({ title:`گزارش ${p.name}`, text }).catch(() => copyText(text));
+  else copyText(text);
+}
+function copyText(text) {
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(t('reportCopied')));
+  else { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast(t('reportCopied')); }
+}
+
+/* رویدادها */
+/* Splash: auto-hide after logo animation (~1.6s) */
+(function runSplash() {
+  const welcome = document.getElementById('welcome');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const delay = reduced ? 400 : 1700;
+  setTimeout(() => { welcome.classList.add('hide'); }, delay);
+})();
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelector(`[data-page="${btn.dataset.nav}"]`).classList.add('active');
+    if (btn.dataset.nav === 'persons') renderPersons();
+    if (btn.dataset.nav === 'calendar') renderCal();
+  };
+});
+document.getElementById('fab').onclick = () => openTxModal();
+document.getElementById('saveBtn').onclick = saveTx;
+document.querySelectorAll('#typeToggle button').forEach(b => {
+  b.onclick = () => { currentType = b.dataset.type; document.querySelectorAll('#typeToggle button').forEach(x=>x.classList.toggle('active',x.dataset.type===currentType)); };
+});
+document.getElementById('amountInput').addEventListener('input', e => { e.target.value = formatMoneyInput(e.target.value); });
+document.querySelectorAll('[data-close]').forEach(el => el.onclick = () => el.closest('.modal').classList.remove('open'));
+
+document.getElementById('txList').onclick = e => {
+  const del = e.target.closest('[data-del]');
+  if (del) { e.stopPropagation(); deleteTx(Number(del.dataset.del)); return; }
+  const editBtn = e.target.closest('[data-edit]');
+  if (editBtn) { e.stopPropagation(); const t = data.transactions.find(x => x.id === Number(editBtn.dataset.edit)); if (t) openTxModal(t); return; }
+  const item = e.target.closest('.item');
+  if (item) {
+    if (item.classList.contains('swiped-left') || item.classList.contains('swiped-right')) {
+      item.classList.remove('swiped-left','swiped-right'); item.style.transform=''; return;
+    }
+    const t = data.transactions.find(x=>x.id===Number(item.dataset.id));
+    if (t) openTxModal(t);
+  }
+};
+
+document.getElementById('homeChips').onclick = e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  document.querySelectorAll('#homeChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active'); currentFilter = chip.dataset.filter; renderHome();
+};
+document.getElementById('searchInput').oninput = e => { searchQuery = e.target.value.trim(); renderHome(); };
+
+document.getElementById('addPersonBtn').onclick = () => {
+  editingPersonId = null;
+  document.getElementById('personModalTitle').textContent = t('newPersonTitle');
+  document.getElementById('personNameInput').value = '';
+  document.getElementById('personNoteInput').value = '';
+  document.getElementById('personModal').classList.add('open');
+};
+document.getElementById('savePersonBtn').onclick = savePerson;
+document.getElementById('personsList').onclick = e => { const card = e.target.closest('[data-pid]'); if (card) openPersonDetail(Number(card.dataset.pid)); };
+document.getElementById('personPeriodChips').onclick = e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  document.querySelectorAll('#personPeriodChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active'); personPeriod = chip.dataset.period; renderPersonDetail();
+};
+document.getElementById('editPersonBtn').onclick = () => {
+  const p = data.persons.find(x=>x.id===currentPersonId); if (!p) return;
+  editingPersonId = p.id;
+  document.getElementById('personModalTitle').textContent = t('editPersonTitle');
+  document.getElementById('personNameInput').value = p.name;
+  document.getElementById('personNoteInput').value = p.note||'';
+  document.getElementById('personDetailModal').classList.remove('open');
+  document.getElementById('personModal').classList.add('open');
+};
+document.getElementById('deletePersonBtn').onclick = deletePerson;
+document.getElementById('sharePersonReport').onclick = sharePersonFactor;
+document.getElementById('personTxList').onclick = e => {
+  const item = e.target.closest('.item');
+  if (item) { const t = data.transactions.find(x=>x.id===Number(item.dataset.id)); if(t){ closeAllModals(); openTxModal(t); } }
+};
+document.getElementById('copyPhoneBtn')?.addEventListener('click', async () => {
+  const num = '09142107136';
+  const msg = t('phoneCopied') || 'شماره تماس کپی شد';
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(num);
+      showToast(msg);
+      return;
+    }
+  } catch (e) {}
+  // Fallback for non-HTTPS / older browsers
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = num;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:none;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, num.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) { showToast(msg); return; }
+  } catch (e) {}
+  // Last resort: show number so user can copy manually
+  prompt(currentLang === 'en' ? 'Copy this number:' : 'این شماره را کپی کنید:', num);
+});
+
+document.querySelectorAll('.settings-item[data-action]').forEach(item => {
+  item.onclick = () => {
+    const a = item.dataset.action;
+    if (a==='language'){ document.getElementById('langModal').classList.add('open'); }
+    if (a==='funds'){ renderFunds(); document.getElementById('fundsModal').classList.add('open'); }
+    if (a==='reports'){
+      reportPeriod='today';
+      document.querySelectorAll('#reportPeriodChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.rperiod==='today'));
+      document.getElementById('customRangeBox').style.display = 'none';
+      renderReport(); document.getElementById('reportsModal').classList.add('open');
+    }
+    if (a==='theme') document.getElementById('themeModal').classList.add('open');
+    if (a==='notif'){
+      document.getElementById('soundIn').checked = sounds.in;
+      document.getElementById('soundOut').checked = sounds.out;
+      document.getElementById('soundFail').checked = sounds.fail;
+      document.getElementById('notifModal').classList.add('open');
+    }
+    if (a==='help') document.getElementById('helpModal').classList.add('open');
+    if (a==='aboutapp') document.getElementById('aboutAppModal').classList.add('open');
+    if (a==='aboutus') document.getElementById('aboutUsModal').classList.add('open');
+    if (a==='license'){ updateLicenseBadge(); openLicenseModal(); }
+    if (a==='backup') document.getElementById('backupModal').classList.add('open');
+    if (a==='trash'){ renderTrash(); document.getElementById('trashModal').classList.add('open'); }
+    if (a==='clear'){
+      (async () => {
+        if (!assertCanWrite()) return;
+        const ok = await appConfirm(t('confirmClear'), t('clearAll'), true);
+        if (!ok) return;
+        try {
+          await idbSet('main_backup_before_clear', {
+            transactions: data.transactions,
+            persons: data.persons,
+            funds: data.funds,
+            trash: data.trash || [],
+            savedAt: Date.now()
+          });
+        } catch (_) {}
+        data = { transactions: [], persons: [], funds: [{ id: 1, name: t('defaultFund') }], trash: [] };
+        await save(); renderAll(); showToast(t('cleared'));
+      })();
+    }
+  };
+});
+
+document.getElementById('addFundBtn').onclick = addFund;
+document.getElementById('fundsList').onclick = e => { const del = e.target.closest('[data-fund-del]'); if (del) deleteFund(Number(del.dataset.fundDel)); };
+
+document.getElementById('reportPeriodChips').onclick = e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  document.querySelectorAll('#reportPeriodChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active'); reportPeriod = chip.dataset.rperiod;
+  const customBox = document.getElementById('customRangeBox');
+  if (reportPeriod === 'custom') {
+    customBox.style.display = 'block';
+    if (!document.getElementById('reportFrom').value) document.getElementById('reportFrom').value = todayJalali().replace(/\/\d+$/, '/01');
+    if (!document.getElementById('reportTo').value) document.getElementById('reportTo').value = todayJalali();
+  } else { customBox.style.display = 'none'; renderReport(); }
+};
+document.getElementById('applyCustomRange').onclick = () => {
+  const fromIso = jalaliToIso(document.getElementById('reportFrom').value.trim());
+  const toIso = jalaliToIso(document.getElementById('reportTo').value.trim());
+  if (!fromIso || !toIso) { showToast('تاریخ‌ها را درست وارد کن'); return; }
+  if (fromIso > toIso) { showToast('تاریخ شروع باید قبل از پایان باشد'); return; }
+  customFrom = fromIso; customTo = toIso; reportPeriod = 'custom'; renderReport(); showToast(t('rangeApplied'));
+};
+document.getElementById('exportReportPdf').onclick = exportReportPDF;
+
+document.querySelectorAll('.theme-btn').forEach(b => { b.onclick = () => applyTheme(b.dataset.theme); });
+document.getElementById('soundIn').onchange = e => { sounds.in = e.target.checked; localStorage.setItem(SOUND_KEY, JSON.stringify(sounds)); };
+document.getElementById('soundOut').onchange = e => { sounds.out = e.target.checked; localStorage.setItem(SOUND_KEY, JSON.stringify(sounds)); };
+document.getElementById('soundFail').onchange = e => { sounds.fail = e.target.checked; localStorage.setItem(SOUND_KEY, JSON.stringify(sounds)); };
+
+document.getElementById('doBackup').onclick = exportJSON;
+document.getElementById('doRestore').onclick = () => document.getElementById('restoreInput').click();
+document.getElementById('restoreInput').onchange = e => { if(e.target.files[0]) importJSON(e.target.files[0]); e.target.value=''; };
+document.getElementById('doCSV').onclick = exportCSV;
+document.getElementById('doImage').onclick = () => { closeAllModals(); saveImage(); };
+
+function updateLicenseBadge() {
+  const desc = document.getElementById('licenseSettingsDesc');
+  if (!desc) return;
+  if (licenseState.status === 'trial') {
+    const d = trialDaysLeft();
+    const h = trialHoursLeft();
+    desc.textContent = t('licenseTrial') + ': ' + (d ?? '—') + ' ' + t('licenseDaysLeft') + (h != null ? ` / ${h} ${t('licenseHoursLeft')||'h'}` : '');
+  } else if (licenseState.status === 'active') {
+    desc.textContent = t('licenseActive');
+  } else {
+    desc.textContent = t('licenseExpired');
+  }
+}
+document.getElementById('licenseActivateBtn')?.addEventListener('click', async () => {
+  const pin = document.getElementById('licensePinInput').value;
+  const msg = document.getElementById('licenseMsg');
+  try {
+    await activateWithPin(pin);
+    msg.textContent = t('licenseOk');
+    msg.style.color = 'var(--in)';
+    updateLicenseBadge();
+    renderHome();
+    setTimeout(closeLicenseModal, 800);
+  } catch (e) {
+    msg.style.color = 'var(--out)';
+    if (e.message === 'no_webcrypto' || e.payload?.error?.code === 'no_webcrypto') {
+      msg.textContent = t('needHttps') || 'رمزنگاری مرورگر در دسترس نیست. از HTTPS یا فایل محلی استفاده کنید.';
+    } else {
+      msg.textContent = t('licenseInvalid');
+    }
+  }
+});
+document.getElementById('licenseContinueReadonly')?.addEventListener('click', () => closeLicenseModal());
+
+document.getElementById('quickBackup').onclick = exportJSON;
+document.getElementById('trashList').onclick = e => {
+  const btn = e.target.closest('[data-restore]');
+  if (btn) restoreTrashItem(Number(btn.dataset.restore));
+};
+document.getElementById('emptyTrashBtn').onclick = emptyTrash;
+document.getElementById('confirmCancel').onclick = () => closeConfirm(false);
+document.getElementById('confirmOk').onclick = () => closeConfirm(true);
+document.getElementById('confirmBackdrop').onclick = () => closeConfirm(false);
+document.getElementById('homeReportBtn')?.addEventListener('click', () => {
+  reportPeriod = 'today';
+  document.querySelectorAll('#reportPeriodChips .chip').forEach(c => c.classList.toggle('active', c.dataset.rperiod === 'today'));
+  const box = document.getElementById('customRangeBox');
+  if (box) box.style.display = 'none';
+  renderReport();
+  document.getElementById('reportsModal').classList.add('open');
+});
+
+document.getElementById('calPrev').onclick = () => { calMonth--; if(calMonth<1){calMonth=12;calYear--;} renderCal(); };
+document.getElementById('calNext').onclick = () => { calMonth++; if(calMonth>12){calMonth=1;calYear++;} renderCal(); };
+document.getElementById('calToday').onclick = () => { initCal(); };
+document.getElementById('calGrid').onclick = e => {
+  const day = e.target.closest('[data-j]'); if (!day) return;
+  const [jy,jm,jd] = day.dataset.j.split('-').map(Number);
+  const g = J.toGregorian(jy,jm,jd);
+  const iso = `${g.gy}-${String(g.gm).padStart(2,'0')}-${String(g.gd).padStart(2,'0')}`;
+  document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('today'));
+  day.classList.add('today'); showCalDay(iso);
+};
+document.getElementById('calTxList').onclick = e => {
+  const item = e.target.closest('.item');
+  if (item) { const t = data.transactions.find(x=>x.id===Number(item.dataset.id)); if(t) openTxModal(t); }
+};
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyLanguage(btn.dataset.lang);
+    const modal = document.getElementById('langModal');
+    if (modal) modal.classList.remove('open');
+  });
+});
+
+(async function init() {
+  await load();
+  applyLanguage(currentLang);
+  initCal();
+  try {
+    if (!window.jalaali && !window.J) {
+      console.error('jalaali missing');
+      showToast(t('storageError') || 'کتابخانه تاریخ در دسترس نیست');
+    }
+    await syncLicense();
+    updateLicenseBadge();
+    if (licenseState.storageError) {
+      showToast(t('storageError') || 'ذخیره محلی در دسترس نیست');
+    }
+    if (licenseState.status === 'expired') {
+      openLicenseModal();
+    } else {
+      maybeShowTrialWarning();
+    }
+  } catch (e) {
+    console.warn('license sync', e);
+    showToast(t('storageError') || 'خطا در بارگذاری وضعیت لایسنس');
+  }
+  // Register service worker for offline (best-effort)
+  if ('serviceWorker' in navigator) {
+    try {
+      // Inline minimal SW via blob for single-file app offline shell
+      const swCode = `
+        const CACHE = 'ava-shell-v1';
+        self.addEventListener('install', e => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll([])));
+        });
+        self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+        self.addEventListener('fetch', e => {
+          // Network-first for same-origin; cache CDN fallbacks not critical for data
+          e.respondWith(
+            fetch(e.request).catch(() => caches.match(e.request))
+          );
+        });
+      `;
+      // Note: blob SW has limited scope; main value is IndexedDB persistence
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
